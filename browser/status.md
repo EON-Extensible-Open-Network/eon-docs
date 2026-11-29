@@ -89,8 +89,18 @@ SPDX-FileCopyrightText: 2026 EON contributors
   `WGL_NV_DX_interop`, which GPU drivers have and a GPU-less runner does not. Windows
   releases are self-tested on a real machine. ANGLE (v0.0.2) lifts it.
 - **YouTube's videos**: YouTube streams through Media Source Extensions, which Servo 0.8
-  does not implement (`MediaSource` is undefined). Next, in the Servo patch set; it is the
-  most used video site.
+  does not implement. Work in progress on `eon-browser-app` branch `feat/mse` (patches to
+  six Servo crates over GStreamer's GstMse). There, YouTube *uses* it — `sourceopen`, two
+  SourceBuffers, the whole video appended and parsed — and a one-buffer MSE page plays.
+  Not yet: two-buffer playback (YouTube's shape). Found in GstMse 1.26 (1.28 has no MSE
+  fixes): (1) it announces the tracks it knows at each init segment and declares
+  no-more-pads, so with two buffers one track may never become a stream (a race: a reduced
+  page plays in some runs, hangs in others); (2) it signals `updateend` before the
+  appended bytes are parsed, so `endOfStream()` right after cuts the rest; (3) once
+  started, playback stalls after a fraction of a second. MSE stays off in releases:
+  Instagram and TikTok play today through progressive MP4 *because* `MediaSource` is
+  absent, and a half-working one would break them. Also found: `isTypeSupported` must
+  check decoders, not only GstMse's parser (YouTube chose AV1 and nothing could decode it).
 - **Video on Linux and macOS**: the packages must carry GStreamer first (a binary linked to
   it does not start without it). **HLS** (Twitch, live streams) is not in Servo's plugin set.
 - **No WebGL**: offscreen it crashed the process; it needs a real-window check and
