@@ -5,13 +5,13 @@ SPDX-FileCopyrightText: 2026 EON contributors
 
 # EON Browser — status
 
-**As of 28 November 2026.** Plan madde 50; [research](research.md), [plan](plan.md),
+**As of 29 November 2026.** Plan madde 50; [research](research.md), [plan](plan.md),
 [design](design.md), [parity](parity.md), [extensions](extensions.md).
 
 | Repository | Version | CI | Notes |
 |---|---|---|---|
 | `eon-browser-core` | `v0.0.0` tagged; extensions stage 1 on `main` | green on Windows, Linux, macOS, with the real default lists | blocking, link cleaning, HTTPS-only, address bar, search engines, profile, user agent; extension packages, manifests, permissions in words, match patterns, `declarativeNetRequest` → the shield. No engine, no GUI, no network client |
-| `eon-browser-app` | `v0.0.6` (Google sign-in) tagged; `v0.0.7` (import from other browsers) on `main` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; `--selftest` 49 checks |
+| `eon-browser-app` | `v0.0.7` (import from other browsers) tagged; `v0.0.8` (video on Windows, the most used sites) on `main` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); `--selftest` 58 checks, `--compat` |
 
 ## Verified
 
@@ -67,14 +67,34 @@ SPDX-FileCopyrightText: 2026 EON contributors
   bookmarks in 3 folders, 38,620 history pages) — counted by an ignored test that prints
   no address. The self-test imports a Chrome profile laid out per platform.
 
+- **The most used sites (v0.0.8)**, with `--compat` (27 sites by Similarweb/Semrush 2026,
+  world and Turkey, offscreen, through the network at 1 MB/s at most, play pressed where
+  there is a video). Found and fixed: Instagram stopped the whole browser (style threads'
+  512 KiB stack; now 4 MiB); `indexedDB is not defined` and other features Servo leaves
+  off blanked TikTok, Google search, Reddit and YouTube's front page (Servo's
+  "experimental" set turned on, minus anything that needs a permission prompt); no media
+  back end (GStreamer 1.26.11 on Windows, its 36 plugins and 47 libraries beside the
+  executable). After: **TikTok plays** (9.8 s of 10), **Instagram Reels decode and play**,
+  GitHub's 4K videos and a plain MP4 play; Google, TikTok, Reddit, YouTube's front page
+  show their content. Still broken: YouTube's videos (no Media Source Extensions in
+  Servo 0.8), Twitch (HLS), ChatGPT and Outlook (nearly empty), WhatsApp Web, Facebook and
+  X past their first screen. **WebGL crashed the process** offscreen (surfman creating a
+  device on a software context, YouTube's front page): left out of the build until a real
+  window has run it. `--compat` itself does not exit after the last site (to find).
+
 ## Not yet (each is in the roadmap)
 
 - **No sandbox on Windows, no site isolation** (Servo). Not for banking yet.
 - **Windows CI cannot run the offscreen self-test**: Servo's GL layer needs
   `WGL_NV_DX_interop`, which GPU drivers have and a GPU-less runner does not. Windows
   releases are self-tested on a real machine. ANGLE (v0.0.2) lifts it.
-- **No video or audio, no WebGL** (GStreamer and LLVM/ANGLE wait for the owner's
-  approval to install). YouTube's pages open; its videos do not play yet.
+- **YouTube's videos**: YouTube streams through Media Source Extensions, which Servo 0.8
+  does not implement (`MediaSource` is undefined). Next, in the Servo patch set; it is the
+  most used video site.
+- **Video on Linux and macOS**: the packages must carry GStreamer first (a binary linked to
+  it does not start without it). **HLS** (Twitch, live streams) is not in Servo's plugin set.
+- **No WebGL**: offscreen it crashed the process; it needs a real-window check and
+  libclang 19+ (the Windows build tools' STL refuses clang 18).
 - **One line patched in Servo** (v0.0.5, `eon-browser-app/patches/`): hyper's 16 KiB
   limit for an HTTP/2 response's headers made YouTube fail with `client error
   (SendRequest)` (the `h2` crate reset the stream, `REQUEST_HEADER_FIELDS_TOO_LARGE`);

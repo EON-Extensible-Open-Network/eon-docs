@@ -75,7 +75,8 @@ Who has it: **T** Tor Browser · **O** Opera · **F** Firefox · **C** Chrome ·
 
 | Capability | Who | EON Browser |
 |---|---|---|
-| Video and audio playback | all | ⏳ `v0.0.1` — Servo's GStreamer back end |
+| Video and audio playback | all | ✓ `v0.0.8` on Windows — GStreamer 1.26.11 beside the executable; TikTok, Instagram Reels, MP4/WebM/Ogg play; ⏳ YouTube (needs Media Source Extensions, not in Servo 0.8); ⏳ HLS live streams; ⏳ Linux and macOS packages |
+| WebGL | all | ⏳ compiled out: offscreen it crashed the process (surfman); waits for a real-window check |
 | DRM (Netflix, Disney+…) | C, F, E, O | ✗ — Widevine is licensed by Google; no independent engine has it |
 | Picture-in-picture | all | ⏳ `v0.0.3` |
 | Reader view, read aloud | F, E, O (reader) | ⏳ `v0.0.2` reader; read aloud through the system's voices `v0.0.3` |

@@ -894,4 +894,5 @@ Kalan: **kurulum paketi, imzalama anahtarları** ve arayüzün hâlâ uçbirime 
 - [ ] Ses ürünü: adı ve kapsamı (madde 45a) — [A]; ürünün kendisi [E]
 - [ ] EON Account sunucusu için 5651 trafik kaydı sorusu madde 13'teki avukat listesine (madde 46j)
 - [ ] EON Browser: arayüz Servo'nun içinde HTML mi, egui mi — prototiple karar (madde 50, [A])
-- [ ] EON Browser: YouTube, giriş, form ve video uyumluluğunu tünelsiz bir bağlantıda ölç (madde 50j)
+- [x] EON Browser: YouTube, giriş, form ve video uyumluluğunu tünelsiz bir bağlantıda ölç (madde 50j) — 29 Kasım, `--compat` ile en çok kullanılan 27 site; video Windows'ta GStreamer ile geldi (v0.0.8). Açık kalan: YouTube videosu (Servo 0.8'de MSE yok), HLS, WebGL ([status](../browser/status.md))
+- [ ] EON Browser: Media Source Extensions (YouTube videosu) Servo yamasına (madde 50j)
