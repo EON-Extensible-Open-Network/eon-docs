@@ -167,6 +167,30 @@ The **site compatibility list** (`browser/compat.md`, from `v0.0.0`) records the
 people use most and how each renders, with the Servo version; a site that breaks is a bug
 report to Servo or a fix from us, and the list shows which.
 
+### Downloads (design, 30 November 2026)
+
+Servo 0.8 does not download: a response it cannot show (a ZIP, an installer, a PDF)
+becomes its own page, "Unknown content type (…)", and the `download` attribute of a link is
+a TODO in its source. The browser therefore does it:
+
+1. **Noticing.** When a top-level load ends on that page, the browser stops the load, puts
+   the tab back where it was, and starts a download of the address. (Next step, once
+   `servo-script` is patched for MSE anyway: the parser hands the response to the browser
+   instead of rendering the page, so nothing is fetched twice; `Content-Disposition:
+   attachment` and `<a download>` then count too.)
+2. **Fetching.** The route process downloads it — the same way as the pages (direct, Tor,
+   the person's proxy), with the site's cookies from Servo's cookie store
+   (`SiteDataManager::cookies_for_url`) so signed-in downloads work — into the person's
+   Downloads folder, under the name `Content-Disposition` gives (cleaned) or the address's
+   last segment, never overwriting a file. A small HTTP/1.1 client over its own streams
+   (hyper's client connection API + tokio-rustls); one more dependency set, justified in
+   `route/Cargo.toml`.
+3. **Handing off.** If EON Download Manager is installed (madde 44), the browser hands the
+   address and cookies to it instead, as its extension does, and the person sees the
+   download there.
+4. **Showing.** A Downloads panel beside Shield and Route: name, size, progress, speed,
+   open, show in folder, cancel. The limiters apply (madde 50l).
+
 ## Testing
 
 - **Core:** `cargo test` — every rule has a test, blocking against real list syntax with a
