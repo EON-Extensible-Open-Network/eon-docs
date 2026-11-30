@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 EON contributors
 | Repository | Version | CI | Notes |
 |---|---|---|---|
 | `eon-browser-core` | `v0.0.0` tagged; extensions stage 1 on `main` | green on Windows, Linux, macOS, with the real default lists | blocking, link cleaning, HTTPS-only, address bar, search engines, profile, user agent; extension packages, manifests, permissions in words, match patterns, `declarativeNetRequest` → the shield. No engine, no GUI, no network client |
-| `eon-browser-app` | `v0.0.9` (WhatsApp Web opens, persistent storage) published and verified; MSE on branch `feat/mse` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); `--selftest` 58 checks, `--compat` |
+| `eon-browser-app` | `v0.0.9` (WhatsApp Web opens, persistent storage) published and verified; MSE on branch `feat/mse` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); downloads (`main`, v0.0.10); `--selftest` 60 checks, `--compat` |
 
 ## Verified
 
@@ -143,4 +143,4 @@ SPDX-FileCopyrightText: 2026 EON contributors
   than lighten the browser; the memory limit and sleeping tabs are the levers that work.
 - **Extensions**: storage is in memory, no messaging, background pages or pop-ups
   (stage 2); content scripts share the page's world (Servo has no isolated worlds).
-- List updates after consent, bookmarks in the interface, downloads — v0.0.2.
+- List updates after consent, bookmarks in the interface — v0.0.2. Downloads came in v0.0.10 (`<a download>` not yet).

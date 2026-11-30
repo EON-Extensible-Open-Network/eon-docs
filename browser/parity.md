@@ -84,7 +84,7 @@ Who has it: **T** Tor Browser · **O** Opera · **F** Firefox · **C** Chrome ·
 | PDF viewer | all | ⏳ `v0.0.2` — pdf.js, local |
 | Screenshots of pages | F, E, O | ⏳ `v0.0.2` (Servo's `take_screenshot`) |
 | Dark mode for pages | E, O, C (flag) | ⏳ `v0.0.3` |
-| Downloads | all | ⏳ `v0.0.1` — to EON Download Manager when installed (madde 44) |
+| Downloads | all | ✓ `v0.0.10` — files Servo cannot show, fetched by the browser through the route (Tor, proxy, limits) with the site's cookies; Downloads page (`Ctrl+J`): progress, speed, open, show in folder, cancel. ⏳ `<a download>` and attachments of types Servo can show (needs the `servo-script` patch); ⏳ hand-off to EON Download Manager when installed (madde 44); ⏳ pause and resume |
 
 ## Extensions
 
