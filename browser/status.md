@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 EON contributors
 | Repository | Version | CI | Notes |
 |---|---|---|---|
 | `eon-browser-core` | `v0.0.0` tagged; extensions stage 1 on `main` | green on Windows, Linux, macOS, with the real default lists | blocking, link cleaning, HTTPS-only, address bar, search engines, profile, user agent; extension packages, manifests, permissions in words, match patterns, `declarativeNetRequest` → the shield. No engine, no GUI, no network client |
-| `eon-browser-app` | `v0.0.9` (WhatsApp Web opens, persistent storage) published and verified; MSE on branch `feat/mse` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); downloads (`main`, v0.0.10); `--selftest` 60 checks, `--compat` |
+| `eon-browser-app` | `v0.0.10` (downloads) published and verified; bookmarks bar on `main`; MSE on branch `feat/mse` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); downloads (`main`, v0.0.10); `--selftest` 60 checks, `--compat` |
 
 ## Verified
 
@@ -105,6 +105,10 @@ SPDX-FileCopyrightText: 2026 EON contributors
 - **v0.0.9 published file (Windows)**: SHA-256 matches; `--version` 0.0.9-alpha; self-test
   59/59; WhatsApp Web shows its sign-in page; an MP4 plays with only the bundled GStreamer;
   nothing written to the working folder.
+
+- **v0.0.10 published file (Windows)**: SHA-256 matches; `--version` 0.0.10-alpha; self-test
+  60/60; GitHub's repository ZIP downloads through it, whole. (The release's macOS job was
+  cancelled by GitHub once; re-run, it published.)
 
 ## Not yet (each is in the roadmap)
 
