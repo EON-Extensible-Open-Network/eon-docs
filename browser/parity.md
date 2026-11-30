@@ -61,7 +61,7 @@ Who has it: **T** Tor Browser · **O** Opera · **F** Firefox · **C** Chrome ·
 | Pinned tabs | all | ⏳ `v0.0.1` |
 | Address-bar search, keywords, history suggestions | all | ✓ `v0.0.0` — `@w`, `@ddg`…; suggestions from local history only |
 | Search engine choice | all | ✓ `v0.0.0` — asked, never sold |
-| Bookmarks, bookmarks bar, import/export | all | ✓ `v0.0.2` — star in the bar, `Ctrl+D`, `eon:bookmarks`; ⏳ bookmarks bar and folders in the window, import `v0.0.4` |
+| Bookmarks, bookmarks bar, import/export | all | ✓ `v0.0.2` — star in the bar, `Ctrl+D`, `eon:bookmarks`; folders on the page and import `v0.0.7`; bookmarks bar `v0.0.11` (`Ctrl+Shift+B`). ⏳ a folder's contents in a menu from the bar, drag to reorder, export |
 | History page | all | ✓ `v0.0.2` — `eon:history` (`Ctrl+H`): by day, searchable, forget the last hour / today / everything |
 | Import from other browsers | all | ✓ `v0.0.7` — bookmarks (folders kept) and history from every Chromium- and Firefox-family profile on the computer, on all three platforms; ⏳ passwords with the password store (Chrome and Edge on Windows lock theirs to themselves); ⏳ Safari |
 | Command palette | O (2025), E | ✓ `v0.0.3` — `Ctrl+K`: every action, panel and open tab, by typing; anything else is searched |
