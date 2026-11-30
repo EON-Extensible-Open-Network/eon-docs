@@ -87,6 +87,21 @@ SPDX-FileCopyrightText: 2026 EON contributors
   page plays (9.7 s of 10, picture decoded); a private session writes nothing to the
   working folder.
 
+- **The most used sites after v0.0.8 and 30 Nov's fixes** (`--compat`, screenshots read,
+  not the white-pixel score, which misjudged clean white pages):
+
+  | Site | State |
+  |---|---|
+  | Google search, Bing, DuckDuckGo, Yandex | results shown |
+  | YouTube | front page and watch page open; the video does not play (MSE, branch `feat/mse`) |
+  | Instagram, Facebook, X | sign-in pages shown; Reels play |
+  | TikTok | plays |
+  | WhatsApp Web | sign-in page shown (since the `Gecko/20100101` user agent, 30 Nov); no QR code: it never opens its WebSocket, first error points at the Cache API, which Servo lacks |
+  | ChatGPT | its page shown |
+  | Gmail, Outlook | signed out: product pages, as in any browser; Google sign-in accepted |
+  | Trendyol, Amazon, e-Devlet, Sahibinden, Ekşi Sözlük, Hürriyet, Wikipedia, Reddit, GitHub | shown |
+  | Twitch | page shown; live video needs MSE |
+
 ## Not yet (each is in the roadmap)
 
 - **No sandbox on Windows, no site isolation** (Servo). Not for banking yet.
