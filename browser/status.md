@@ -141,8 +141,10 @@ SPDX-FileCopyrightText: 2026 EON contributors
 - **`Sec-GPC` header not sent**: Servo's embedding API cannot add request headers; the
   script-side `navigator.globalPrivacyControl` is set. Raise upstream.
 - **Permission prompts**: everything is refused until the prompt exists.
-- **Select boxes, context menus, file pickers and dialogs** are not shown yet (the
-  interface uses buttons wherever it would have used a drop-down list).
+- **File pickers and the colour picker** are not drawn yet (a page asking gets "not
+  possible yet"). Drop-downs, right-click menus and `alert`/`confirm`/`prompt` are drawn
+  in the overlay since v0.0.11 (`main`). The browser's own interface still uses buttons
+  where it would have used a drop-down list: Servo draws no popup for the interface view.
 - **No CPU limiter** (Opera GX has one): slowing Servo's threads would stall pages rather
   than lighten the browser; the memory limit and sleeping tabs are the levers that work.
 - **Extensions**: storage is in memory, no messaging, background pages or pop-ups
