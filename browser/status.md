@@ -11,7 +11,7 @@ SPDX-FileCopyrightText: 2026 EON contributors
 | Repository | Version | CI | Notes |
 |---|---|---|---|
 | `eon-browser-core` | `v0.0.0` tagged; extensions stage 1 on `main` | green on Windows, Linux, macOS, with the real default lists | blocking, link cleaning, HTTPS-only, address bar, search engines, profile, user agent; extension packages, manifests, permissions in words, match patterns, `declarativeNetRequest` → the shield. No engine, no GUI, no network client |
-| `eon-browser-app` | `v0.0.7` (import from other browsers) tagged; `v0.0.8` (video on Windows, the most used sites) on `main` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); `--selftest` 58 checks, `--compat` |
+| `eon-browser-app` | `v0.0.8` (video on Windows, the most used sites) published and verified; MSE on branch `feat/mse` | green on Windows, Linux, macOS (Windows without the offscreen self-test, see below) | Servo 0.8.0; the window drawn by Servo (sidebar, bar, panels, overlay); tabs that sleep, history, bookmarks, session, private window; the route (Tor through Arti, Tor's own proxy, SOCKS5 or HTTP servers) with download/upload limits; memory limit and monitor; command bar; extensions stage 1; import; video and audio on Windows (GStreamer); `--selftest` 58 checks, `--compat` |
 
 ## Verified
 
@@ -81,6 +81,11 @@ SPDX-FileCopyrightText: 2026 EON contributors
   X past their first screen. **WebGL crashed the process** offscreen (surfman creating a
   device on a software context, YouTube's front page): left out of the build until a real
   window has run it. `--compat` itself does not exit after the last site (to find).
+
+- **v0.0.8 published file (Windows, 72.7 MB)**: SHA-256 matches; `--version` 0.0.8-alpha;
+  self-test 59/59; with GStreamer *not* on `PATH`, only the libraries in the zip, an MP4
+  page plays (9.7 s of 10, picture decoded); a private session writes nothing to the
+  working folder.
 
 ## Not yet (each is in the roadmap)
 
