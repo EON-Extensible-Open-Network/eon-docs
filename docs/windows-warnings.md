@@ -52,7 +52,10 @@ harshly. Written by each `build.rs` from `Cargo.toml`, so it cannot drift.
 
 Every release already publishes `SHA256SUMS.txt`.
 
-## What only signing fixes — the owner's decision
+## What only signing fixes
+
+**Decided 1 December 2026: SignPath Foundation first, a certificate in EON's own name
+later.** The steps are in [`signpath.md`](signpath.md).
 
 A **code-signing certificate** is the fix: SmartScreen and Defender then judge the
 publisher, and its reputation grows with every download. Options, as their pages stated
