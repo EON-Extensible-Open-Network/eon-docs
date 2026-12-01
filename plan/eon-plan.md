@@ -3,10 +3,10 @@
 > **EON — Extensible Open Network**
 > *An open ecosystem for everyone.*
 >
-> **Durum:** Taslak v0.17 · **Son güncelleme:** 26 Kasım 2026
+> **Durum:** Taslak v0.18 · **Son güncelleme:** 1 Aralık 2026
 >
 > **Doküman kuralları**
-> - Madde numarası kalıcı kimliktir, **konumsal değildir**. Bir kararın içeriği değişirse madde güncellenir, numarası değişmez. Yeni kararlar sıradaki boş numarayı alır (v0.2: 29–41, v0.3: 42), bölüm içindeki fiziksel sırası okuma kolaylığına göre seçilir. **v0.5 yeni madde eklemiyor**; açık olan maddeleri kapatıyor (madde 1'in torrent yarısı, madde 34'ün kanonik serileştirmesi) ve Faz 0 çıktılarını işaretliyor. **v0.6 de yeni madde eklemiyor**; madde 2'nin zamanlama yarısını değiştiriyor (arayüz `v1` yerine alfa hattında, `v0.14`'te geldi) ve sekiz kalemin durumunu güncelliyor. **v0.7 de yeni madde eklemiyor**; madde 2'nin oynatıcı stratejisini değiştiriyor (görüntü `v0.16`'dan itibaren uygulama penceresinin içinde). **v0.8 bir madde ekliyor (43)**: EON Office ürün ailesi, EON Stream `v1`'den önce başlıyor. **v0.9 madde 44'ü ekliyor** (EON Download Manager). **v0.10 madde 45'i ekliyor**: dosya, ses ve akış ayrı ürünler; her hizmetin kendi deposu, core'u ve uygulaması. **v0.11 madde 46'yı ekliyor**: bütün EON için tek, anonimlik öncelikli hesap (EON Account). **v0.12 yeni madde eklemiyor**; madde 44b'yi değiştiriyor (sayfanın oynattığı video ve ses). **v0.13 madde 47'yi ekliyor**: EON DNS. **v0.14 yeni madde eklemiyor**; madde 2'nin platform yarısını değiştiriyor (EON Stream her masaüstü platformunda yayınlanıyor, Android telefon ve TV ertelenmişlikten çıkıyor). **v0.15 madde 48'i ekliyor**: EON Converter. **v0.16 madde 49'u ekliyor**: EON Zip. **v0.17 madde 50'yi ekliyor**: EON Browser.
+> - Madde numarası kalıcı kimliktir, **konumsal değildir**. Bir kararın içeriği değişirse madde güncellenir, numarası değişmez. Yeni kararlar sıradaki boş numarayı alır (v0.2: 29–41, v0.3: 42), bölüm içindeki fiziksel sırası okuma kolaylığına göre seçilir. **v0.5 yeni madde eklemiyor**; açık olan maddeleri kapatıyor (madde 1'in torrent yarısı, madde 34'ün kanonik serileştirmesi) ve Faz 0 çıktılarını işaretliyor. **v0.6 de yeni madde eklemiyor**; madde 2'nin zamanlama yarısını değiştiriyor (arayüz `v1` yerine alfa hattında, `v0.14`'te geldi) ve sekiz kalemin durumunu güncelliyor. **v0.7 de yeni madde eklemiyor**; madde 2'nin oynatıcı stratejisini değiştiriyor (görüntü `v0.16`'dan itibaren uygulama penceresinin içinde). **v0.8 bir madde ekliyor (43)**: EON Office ürün ailesi, EON Stream `v1`'den önce başlıyor. **v0.9 madde 44'ü ekliyor** (EON Download Manager). **v0.10 madde 45'i ekliyor**: dosya, ses ve akış ayrı ürünler; her hizmetin kendi deposu, core'u ve uygulaması. **v0.11 madde 46'yı ekliyor**: bütün EON için tek, anonimlik öncelikli hesap (EON Account). **v0.12 yeni madde eklemiyor**; madde 44b'yi değiştiriyor (sayfanın oynattığı video ve ses). **v0.13 madde 47'yi ekliyor**: EON DNS. **v0.14 yeni madde eklemiyor**; madde 2'nin platform yarısını değiştiriyor (EON Stream her masaüstü platformunda yayınlanıyor, Android telefon ve TV ertelenmişlikten çıkıyor). **v0.15 madde 48'i ekliyor**: EON Converter. **v0.16 madde 49'u ekliyor**: EON Zip. **v0.17 madde 50'yi ekliyor**: EON Browser. **v0.18 yeni madde eklemiyor**; madde 2'ye EON Stream Light'ı ekliyor (en zayıf Raspberry Pi için üçüncü, terminal arayüzlü program).
 > - Her maddenin bir durum etiketi vardır: **[K] Kararlaştı** · **[A] Araştırılacak** · **[E] Ertelendi**. Etiketi [A] olan bir madde karar değil, yönlendirilmiş sorudur.
 > - Hukuk ve marka maddeleri (11–14, 29–32) **hukuki tavsiye değildir**; madde 13'teki avukat incelemesi tamamlanana kadar tamamı taslaktır ve tek başına dayanak yapılmaz.
 
@@ -158,6 +158,19 @@ Gerekçe (düzeltildi): asıl kazanç indirme boyutu değil — libmpv ve torren
   > - Android için ikinci bir oynatıcı ve kumanda arayüzü yazılır, ve her davranış üç yüzeyde karşılanır.
   >
   > v1 tanımı (Windows + Linux) değişmez. Diğer platformlar v1'in koşulu değil, alfa hattının ek çıktısıdır.
+- **EON Stream Light [K — v0.18]:** Pencereden ve komut satırından ayrı, üçüncü bir program (`eon-stream-light`). Hedefi en zayıf Raspberry Pi: Pi 1 / Pi Zero, yani ARMv6, tek çekirdek, 512 MB bellek, donanımda yalnız H.264. Tasarım ve bütçe `stream/light.md`'de.
+  > **Kayıt (1 Aralık 2026, sahibin kararı — plan v0.18):** Sahip, EON Stream'in en kötü Raspberry Pi'da bile çalışmasını istedi; var olanı bozmamak için gerekirse ayrı bir hafif sürüm yapılmasını ve yalnız onun geliştirilmesini istedi. Karar:
+  > 1. Pencere (`eon-stream`) ve komut satırı (`eon-stream-cli`) değişmez. Light aynı core'u ve aynı motoru kullanır; yalnız arayüz ve yapıştırıcı koddur.
+  > 2. Arayüz terminalde çizilir (`ratatui` + `crossterm`): webview yok, GUI araç takımı yok. Masaüstü olmayan bir Pi'da konsolda, SSH üzerinden ve her terminalde çalışır. Görüntüyü mpv donanım çözücüsüyle oynatır; masaüstü yoksa doğrudan ekrana (DRM) çizer.
+  > 3. Cihazın donanımda çözemediği kaynaklar (HEVC/x265, 1080p üstü) listede alta iner ama gizlenmez.
+  > 4. Hafif torrent profili: iki iş parçacığı, 30 eş, 4 MiB ön tampon; oynatılan kısım diske geri verilir, film SD kartta bütün olarak durmaz.
+  > 5. Bütçe ölçülür: menüde ≤ 32 MB, akışta ≤ 64 MB (mpv hariç), statik çalıştırılabilir ≤ 8 MB. CI ARMv6 yapısını QEMU'da Pi Zero'nun işlemcisiyle (`-cpu arm1176`) `--selftest`'ten geçirir.
+  >
+  > **Bedeli:**
+  > - Aramadan oynatmaya giden akış artık üç arayüzde var (pencere, komut satırı, Light). Kaynak seçimindeki bir değişiklik ya üç kez yapılır ya core'a taşınır.
+  > - Her yayın üç Linux ARM yapısı ve emülasyonda bir öz-test kadar büyür ve uzar.
+  > - Light daha az şey yapar: afiş yok, fare yok; topluluk, öneriler, hesap ve indirmeler başta yok.
+  > - QEMU bir Pi değildir: komut kümesini ve belleği kanıtlar, hızı kanıtlamaz. Gerçek bir Pi'da ölçülene kadar "en zayıf Pi'da çalışır" sözü "onun işlemcisinde, onun belleğinde, emülatörde çalışır" demektir.
 
 **3. Her şey modül. [K]**
 Core yalnızca modül yöneticisi, ayarlar ve güncelleyiciden oluşur. Video, müzik, dosya, marketplace, creator'lar, materyal paketi görüntüleyicisi ve arayüz editörü ayrı modüllerdir: her birinin manifesti, sürümü, bağımlılıkları ve imzası vardır. İlk açılışta kullanıcı kurmak istediği modülleri seçer. Base video kurulumunda yalnızca görüntüleyici ve eklenti ekleme bulunur; marketplace ve creator'lar isteğe bağlı indirilir.
