@@ -2,6 +2,21 @@
 
 ## [Unreleased]
 
+### Plan v0.18 — 1 December 2026
+
+No new item; madde 2 gains **EON Stream Light**. This branch is stacked on v0.17.
+
+- **A third EON Stream program for the weakest Raspberry Pi** (Pi 1 / Zero: ARMv6, one
+  core, 512 MB, H.264 only in hardware), at the owner's request. The window and the
+  command line are untouched. Same core and engine; the interface is a terminal one, mpv
+  plays with hardware decoding and draws to the console when there is no desktop; sources
+  the device cannot decode sink but stay visible; a light torrent profile.
+- **The budget is measured:** ≤ 32 MB in menus, ≤ 64 MB streaming, mpv excluded. CI runs
+  the ARMv6 build's self-test under QEMU on the Pi Zero's processor.
+- **Cost:** a third copy of the flow from search to playback; three more builds per
+  release; fewer features than the window; emulation proves instructions and memory,
+  not speed. Design: `stream/light.md`.
+
 ### Plan v0.17 — 26 November 2026
 
 One new item, madde 50. This branch is stacked on v0.16 (madde 49, EON Zip).
