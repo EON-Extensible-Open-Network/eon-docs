@@ -1,0 +1,622 @@
+<!--
+SPDX-License-Identifier: CC-BY-SA-4.0
+SPDX-FileCopyrightText: 2026 EON contributors
+-->
+
+# EON Prova — parity with Tinkercad Circuits and Wokwi
+
+The bar (plan madde 51a): **nothing Tinkercad Circuits or Wokwi can do in electronics that EON
+Prova cannot.** Tinkercad's 3D design is outside it. This table is updated in the same pull
+request as the work. It records facts only: no rival artwork, code or text is copied.
+
+**Checked 25 December 2026.**
+
+- **Tinkercad Circuits:** public pages only, without signing in: the help center, the official
+  blog and the public read-only viewer of published circuits. **The editable editor was not
+  opened**, so its component panel, inspector settings and block list are incomplete here.
+- **Wokwi:** its documentation repository, the editor on a public unsaved project, the
+  `wokwi-cli` part registry and the public board list.
+
+## Legend
+
+Rivals: ✓ yes · partly (with the limit) · — no · **?** unconfirmed (not seen in a source;
+it is not a "no"). "? (third party says …)" rests only on a page that is neither Autodesk's
+nor Wokwi's.
+
+EON Prova: **nothing exists yet.** ⏳ is planned, with the version it is aimed at, not
+promised by date; "later" has no version yet, and where a rival has the capability it must get
+one before the bar is met · ✗ will not be done, with the reason · — none: deliberately absent
+
+## Boards and microcontrollers
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Arduino Uno R3 (ATmega328P) | ✓ | ✓ | ⏳ v0.0.0 |
+| GPIO, external and pin-change interrupts | ✓ I/O; ? interrupts | ✓ | ⏳ v0.0.0 |
+| Hardware timers | ? | ✓ Timer0/1/2; clock attribute | ⏳ v0.0.0 |
+| PWM | ✓ | ✓ pins 3, 5, 6, 9, 10, 11 | ⏳ v0.0.0 |
+| ADC (analog read) | ✓ | ✓ | ⏳ v0.0.0 |
+| UART (hardware serial) | ✓ | ✓ | ⏳ v0.0.0 |
+| SoftwareSerial | partly: offered, not tested | ? (noted for ATtiny85) | ⏳ v0.0.0 |
+| I2C | ✓ | partly: master only | ⏳ v0.0.0 |
+| SPI | partly: no peripheral confirmed | partly: master only | ⏳ v0.0.0 |
+| EEPROM | partly: persistence untested | ✓ 1 KB | ⏳ v0.0.0 |
+| Watchdog | ? | ✓ | ⏳ v0.0.0 |
+| Sleep modes | ? | ? | ⏳ v0.0.0 |
+| Analog comparator | ? | — | ⏳ later |
+| USB device (HID and the like) | ? | ? | ⏳ later |
+| Arduino Mega 2560 | ? | ✓ ATmega2560, 256 KB flash | ⏳ v0.0.1 |
+| Mega peripherals: Timer0–5, 4 UARTs, 15 PWM | ? | partly: SPI/I2C master only; no input capture, comparator | ⏳ v0.0.1 |
+| Arduino Nano | ? | ✓ A6, A7 input only | ⏳ v0.0.1 |
+| Arduino Leonardo | ? | ? | ⏳ later |
+| ATtiny85 | ✓ "ATtiny" (the 85: third party says) | ✓ 8 KB flash | ⏳ v0.0.1 |
+| ATtiny85 peripherals | ? (third party describes PWM limits) | partly: no Timer1, comparator, hardware UART | ⏳ v0.0.1 |
+| Franzininho DIY (ATtiny85) | ? | ✓ | ⏳ v0.0.1 |
+| BBC micro:bit (LEDs, buttons, compass, accelerometer, light) | ✓ pins 0, 1, 2, 3V, GND; no v2 parts at launch | ? | ⏳ v0.0.4 |
+| micro:bit breakout | ✓ pins unconfirmed | ? | ⏳ v0.0.4 |
+| micro:bit radio | ✓ between two boards | ? | ⏳ v0.0.4 |
+| Raspberry Pi Pico (RP2040) | ? | ✓ 264 KB RAM; UF2 | ⏳ v0.0.4 |
+| RP2040 peripherals | ? | partly: I2C/SPI master only; USB CDC only | ⏳ v0.0.4 |
+| RP2040 PIO | ? | ✓ | ⏳ v0.0.4 |
+| Second core (RP2040, RP2350) | ? | — | ⏳ v0.0.4 |
+| Raspberry Pi Pico W | ? | ✓ (no docs page) | ⏳ v0.0.4 |
+| Raspberry Pi Pico 2 (RP2350) | ? | partly: one Cortex-M33 core; no RISC-V cores | ⏳ v0.0.4 |
+| RP2350 peripherals (DMA, 12 PWM slices, SHA-256) | ? | partly: PIO lacks new instructions | ⏳ v0.0.4 |
+| Raspberry Pi Pico 2 W | ? | partly: WiFi, no Bluetooth | ⏳ v0.0.4 |
+| Arduino Nano RP2040 Connect | ? | ? drawing only, no board type | ⏳ v0.0.4 |
+| ESP32 (any) | ? (third party says —) | ✓ | ⏳ v0.0.5 |
+| ESP32 DevKitC V4 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32 DevKit V1 | ? | ✓ community | ⏳ v0.0.5 |
+| ESP32-S2-DevKitM-1 | ? | ✓ | ⏳ v0.0.5 |
+| Franzininho WiFi (ESP32-S2) | ? | ✓ | ⏳ v0.0.5 |
+| Wemos S2 mini | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-S3-DevKitC-1 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-C3-DevKitM-1 | ? | ✓ | ⏳ v0.0.5 |
+| Rust Board ESP32-C3 (with IMU and SHTC3) | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-C5-DevKitC-1 | ? | partly: beta | ⏳ v0.0.5 |
+| ESP32-C6-DevKitC-1 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-C61-DevKitC-1 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-H2-DevKitM-1 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-P4 preview | ? | partly: beta | ⏳ v0.0.5 |
+| ESP32-P4 Function EV | ? | ? in registry only | ⏳ v0.0.5 |
+| ESP32-S31-Function-CoreBoard-1 | ? | partly: beta | ⏳ v0.0.5 |
+| ESP-Mosaico | ? | partly: display and touch; audio, buttons not | ⏳ v0.0.5 |
+| XIAO ESP32-C3 | ? | ✓ | ⏳ v0.0.5 |
+| XIAO ESP32-C6 | ? | ✓ | ⏳ v0.0.5 |
+| XIAO ESP32-S3 | ? | ✓ | ⏳ v0.0.5 |
+| ESP32-CAM | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| ESP32-2432S028R (CYD) | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| ESP32-S3-BOX | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| ESP32-S3-BOX-3 | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| M5Stack CoreS3 | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| Wemos LOLIN32 Lite | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| MCH2022 badge | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| Deneyap Kart v2 | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| Arduino Nano ESP32 | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| AITEWINROBOT ESP32-C3 SuperMini | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| AITEWINROBOT ESP32-H2 SuperMini | ? | ✓ onboard parts undocumented | ⏳ v0.0.5 |
+| TinyPICO (ESP32) | ? | ? in registry only | ⏳ v0.0.5 |
+| ESP32 core peripherals (GPIO, UART, SPI, RMT, LEDC, DMA, timers, watchdog, RNG, ADC) | ? | ✓ | ⏳ v0.0.5 |
+| ESP32 I2C | ? | partly: master only, no 10-bit | ⏳ v0.0.5 |
+| ESP32 PSRAM and flash sizes | ? | ✓ PSRAM 2–8 MB, flash 2–32 MB | ⏳ v0.0.5 |
+| ESP32 USB serial | ? | partly: CDC, Serial/JTAG; no JTAG | ⏳ v0.0.5 |
+| ESP32 I2S | ? | partly: original ESP32 in progress; not on S3, C3, C5, C6, P4 | ⏳ v0.0.5 |
+| ESP32 TWAI (CAN) | ? | partly | ⏳ v0.0.5 |
+| ESP32 RTC | ? | partly: pull-up/down only | ⏳ v0.0.5 |
+| ESP32 MCPWM | ? | — | ⏳ v0.0.5 |
+| ESP32 pulse counter (PCNT) | ? | ✓ | ⏳ v0.0.5 |
+| ESP32 crypto accelerators | ? | ✓ | ⏳ v0.0.5 |
+| ESP32 stack guard | ? | ✓ RISC-V only | ⏳ v0.0.5 |
+| ESP32 ULP coprocessor | ? | partly: C6 only | ⏳ v0.0.5 |
+| ESP32 Hall sensor | ? | — | ⏳ v0.0.5 |
+| WiFi | — ESP8266 module no longer supported | ✓ to TCP/UDP; no ICMP | ⏳ v0.0.5 |
+| Custom WiFi access points | ? | ✓ paid plans | ⏳ v0.0.5 |
+| ESP-NOW between two boards | ? | ✓ VS Code only | ⏳ v0.0.5 |
+| Bluetooth / BLE | ? | — | ⏳ later |
+| STM32 Nucleo-64 C031C6 | ? | ✓ | ⏳ v0.0.6 |
+| C031 peripherals | ? | partly: no DMA, IWDG, PWR, RTC | ⏳ v0.0.6 |
+| STM32 Nucleo-32 L031K6 | ? | ✓ | ⏳ v0.0.6 |
+| L031 peripherals | ? | partly: no comparator, DMA, LPUART, RTC | ⏳ v0.0.6 |
+| STM32 Blue Pill (F103C8) | ? | ✓ | ⏳ v0.0.6 |
+| Blue Pill peripherals | ? | partly: ADC1 basic; no ADC2, DMA, RTC | ⏳ v0.0.6 |
+| STM32 Black Pill (F411CE) | ? | ? definition only | ⏳ v0.0.6 |
+| STM32 Nucleo-L432KC | ? | ? definition only | ⏳ v0.0.6 |
+| Several boards in one circuit | ✓ seen 3 Uno; code per board | partly: web and CLI run one; VS Code runs two ESP32 | ⏳ v0.0.1 |
+
+## Components — power and passive
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| 9 V battery | ✓ | — | ⏳ v0.0.2 |
+| 1.5 V battery pack | ✓ 2–4 cells, AA/AAA, switch | — | ⏳ v0.0.2 |
+| 3 V coin cell | ✓ | — | ⏳ v0.0.2 |
+| Solar cell | ✓ adjustable light | ? | ⏳ v0.0.2 |
+| Lemon battery | ✓ | ? | ⏳ v0.0.2 |
+| Potato battery | ✓ | ? | ⏳ v0.0.2 |
+| USB A plug (supply lead) | ✓ | ? | ⏳ v0.0.2 |
+| LM7805 5 V regulator | ✓ | — | ⏳ v0.0.2 |
+| LD1117V33 3.3 V regulator | ✓ | — | ⏳ v0.0.2 |
+| Resistor | ✓ free value; bands redraw | partly: pull-up/down only | ⏳ v0.0.0 |
+| Potentiometer | ✓ value; turned while running | partly: value 0–1023 | ⏳ v0.0.0 |
+| Slide potentiometer | ? | partly: travel 15–100 mm | ⏳ v0.0.0 |
+| Ceramic capacitor | ✓ value | — | ⏳ v0.0.2 |
+| Electrolytic capacitor | ✓ value and voltage rating | — | ⏳ v0.0.2 |
+| Inductor | ✓ units unconfirmed | — | ⏳ v0.0.2 |
+| Transformer | ? | — | ⏳ v0.0.2 |
+| Diode | ✓ | — | ⏳ v0.0.2 |
+| Zener diode | ✓ breakdown setting unconfirmed | — | ⏳ v0.0.2 |
+| Fuse | ? | — | ⏳ v0.0.2 |
+| Bare thermistor | ? | — | ⏳ v0.0.1 |
+| VCC symbol | ? | ✓ voltage attribute effect unconfirmed | ⏳ v0.0.0 |
+| GND symbol | ? | ✓ | ⏳ v0.0.0 |
+| Board supply pins (5V, 3V3, VIN) | ✓ power headers | ✓ no current or drop model | ⏳ v0.0.0 |
+
+## Components — output
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| LED | ✓ 6 colours; 20 mA maximum | ✓ colour, label, brightness averaging | ⏳ v0.0.0 |
+| RGB LED | ✓ (third party says common cathode) | ✓ common anode or cathode | ⏳ v0.0.0 |
+| LED bar graph (10) | ? | ✓ | ⏳ v0.0.1 |
+| Light bulb (automotive) | ✓ | ? | ⏳ v0.0.2 |
+| NeoPixel single | ✓ | ✓ chainable | ⏳ v0.0.0 |
+| NeoPixel strip | ✓ lengths 4–20 | ✓ pixel count attribute | ⏳ v0.0.0 |
+| NeoPixel Jewel | ✓ | ? | ⏳ v0.0.1 |
+| NeoPixel Ring 12 | ✓ | ✓ pixel count attribute | ⏳ v0.0.0 |
+| NeoPixel Ring 24 | ✓ | ✓ pixel count attribute | ⏳ v0.0.0 |
+| NeoPixel matrix | ? | ✓ rows, columns, serpentine | ⏳ v0.0.1 |
+| NeoPixel canvas / legacy matrix | ? | ? undocumented | ⏳ v0.0.1 |
+| neopixel-serial LED type | ? | ? undocumented | ⏳ v0.0.1 |
+| Splendida LED type | ? | ? undocumented | ⏳ v0.0.1 |
+| APA102 matrix | ? | ? undocumented | ⏳ v0.0.1 |
+| HUB75 matrix | ? | ? undocumented | ⏳ v0.0.1 |
+| MAX7219 8×8 matrix | ? | ✓ chainable | ⏳ v0.0.1 |
+| 7-segment display, 1 digit | ✓ anode type shown | ✓ anode or cathode | ⏳ v0.0.0 |
+| 7-segment display, 2–4 digits | ? | ✓ with colon | ⏳ v0.0.0 |
+| 4-digit 7-segment clock display (I2C) | ✓ | ? | ⏳ v0.0.1 |
+| TM1637 4-digit display | ? | ✓ | ⏳ v0.0.1 |
+| LCD 16×2, parallel | ✓ | ✓ 4/8-bit; no contrast pin | ⏳ v0.0.0 |
+| LCD 16×2, I2C | ✓ PCF8574 or MCP23008 | ✓ PCF8574T, 0x27 | ⏳ v0.0.0 |
+| LCD 20×4, parallel and I2C | ? | ✓ | ⏳ v0.0.0 |
+| SSD1306 OLED 128×64 | ? | ✓ I2C only | ⏳ v0.0.0 |
+| SSD1306, legacy part | ? | ✓ deprecated, I2C only | ⏳ v0.0.1 |
+| SH1107 OLED 128×128 | ? | partly: no SPI | ⏳ v0.0.1 |
+| ILI9341 TFT 240×320 | ? | partly: no reset or backlight pin | ⏳ v0.0.1 |
+| ILI9341 with capacitive touch | ? | ✓ FT6206 | ⏳ v0.0.1 |
+| Nokia 5110 (PCD8544) | ? | ✓ | ⏳ v0.0.1 |
+| E-paper 2.9 in | ? | partly: beta community chip | ⏳ v0.0.1 |
+| IL9163 128×128 colour LCD | ? | ? undocumented | ⏳ v0.0.1 |
+| ST7789 1.54 in | ? | ✓ community chip | ⏳ v0.0.1 |
+| ILI9881C 8 in MIPI DSI | ? | ? no docs | ⏳ v0.0.1 |
+| PAL TV (black and white) | ? | partly: not in Add menu | ⏳ v0.0.1 |
+| Piezo buzzer | ✓ output only | ✓ smooth/accurate, volume | ⏳ v0.0.0 |
+| Micro servo (positional) | ✓ | ✓ 0–180°; no torque or current | ⏳ v0.0.0 |
+| Continuous rotation servo | ? | ? | ⏳ v0.0.1 |
+| DC motor | ✓ RPM readout | — | ⏳ v0.0.2 |
+| DC motor with encoder | ✓ channels unconfirmed | — | ⏳ v0.0.2 |
+| Hobby gearmotor | ✓ live RPM | — | ⏳ v0.0.2 |
+| Vibration motor | ✓ | ? | ⏳ v0.0.2 |
+| Bipolar stepper motor | ? library only, no part listed | partly: half-step shown; no coil current | ⏳ v0.0.1 |
+| Biaxial stepper | ? | ✓ | ⏳ v0.0.1 |
+| A4988 stepper driver | ? | partly: VMOT unused | ⏳ v0.0.1 |
+| Relay SPDT (bare, with coil) | ✓ coil settings unconfirmed | ? | ⏳ v0.0.2 |
+| Relay DPDT | ✓ | ✓ KS2E-M-DC5 | ⏳ v0.0.2 |
+| Relay module | ? | ✓ NPN or PNP drive | ⏳ v0.0.2 |
+
+## Components — input and sensors
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Pushbutton 12 mm | ✓ | ✓ key binding, latch | ⏳ v0.0.0 |
+| Pushbutton 6 mm | ? | ✓ | ⏳ v0.0.0 |
+| Slide switch | ✓ | ✓ SPDT | ⏳ v0.0.0 |
+| DIP switch DPST | ✓ | ? | ⏳ v0.0.1 |
+| DIP switch SPST ×4 | ✓ | ? | ⏳ v0.0.1 |
+| DIP switch SPST ×6 | ✓ | ? | ⏳ v0.0.1 |
+| DIP switch ×8 | ? | ✓ | ⏳ v0.0.1 |
+| Membrane keypad | ✓ 4×4 | ✓ 3 or 4 columns, labels | ⏳ v0.0.1 |
+| Analog joystick | ? | ✓ no partial or touch movement | ⏳ v0.0.1 |
+| Rotary encoder KY-040 | ? | ✓ 20 steps per turn | ⏳ v0.0.1 |
+| Rotary dialer | ? | ? undocumented | ⏳ v0.0.1 |
+| IR receiver | ✓ 3-pin | ✓ sends any NEC code | ⏳ v0.0.1 |
+| IR remote | ✓ 21 keys | ✓ 20 keys | ⏳ v0.0.1 |
+| TMP36 temperature | ✓ slider, °C | ? | ⏳ v0.0.1 |
+| NTC thermistor module | ? | ✓ temperature, beta | ⏳ v0.0.1 |
+| LM35 temperature | ? | ? community chip, not in menu | ⏳ v0.0.1 |
+| DS18B20 (1-Wire) | ? | ✓ beta; several per bus | ⏳ v0.0.1 |
+| DHT22 temperature and humidity | ? | ✓ live sliders | ⏳ v0.0.0 |
+| BMP180 pressure | ? | ✓ | ⏳ v0.0.1 |
+| Ultrasonic, 3-pin (PING type) | ✓ draggable target | ? | ⏳ v0.0.1 |
+| Ultrasonic HC-SR04 | ✓ draggable target | ✓ 2–400 cm | ⏳ v0.0.0 |
+| PIR motion | ✓ drag an object | ✓ delay, inhibit, retrigger | ⏳ v0.0.1 |
+| Gas sensor | ✓ drag a cloud | ✓ MQ2, ppm | ⏳ v0.0.1 |
+| Photoresistor | ✓ brightness slider | ✓ module only; lux | ⏳ v0.0.1 |
+| Photodiode | ✓ live control unconfirmed | ? | ⏳ v0.0.2 |
+| Ambient light sensor (phototransistor) | ✓ live control unconfirmed | ? | ⏳ v0.0.2 |
+| Flex sensor | ✓ live control unconfirmed | ? | ⏳ v0.0.1 |
+| Force sensor | ✓ live control unconfirmed | ? | ⏳ v0.0.1 |
+| Soil moisture sensor | ✓ live control unconfirmed | ? | ⏳ v0.0.1 |
+| Tilt sensor / switch | ✓ live control unconfirmed | ? drawing only | ⏳ v0.0.1 |
+| Sound sensor, big | ? | ? drawing only | ⏳ v0.0.1 |
+| Sound sensor, small | ? | ? drawing only | ⏳ v0.0.1 |
+| Flame sensor | ? | ? drawing only | ⏳ v0.0.1 |
+| Heart-beat sensor | ? | ? drawing only | ⏳ v0.0.1 |
+| Microphone | ? | ? undocumented | ⏳ v0.0.1 |
+| MPU6050 motion (IMU) | ? | partly: XDA/XCL missing | ⏳ v0.0.1 |
+| HX711 load cell | ? | partly: no channel B or gain | ⏳ v0.0.1 |
+| MFRC522 RFID | ? | ✓ 6 preset cards | ⏳ v0.0.1 |
+| DS1307 real-time clock | ? | ✓ 56 B NVRAM | ⏳ v0.0.1 |
+| microSD card | ? library only, no part listed | ✓ FAT16; 8 MB web, 256 MB local | ⏳ v0.0.1 |
+| micro:bit sensor controls (temperature, light, compass, tilt) | ✓ | ? | ⏳ v0.0.4 |
+
+## Components — logic, integrated circuits, transistors, connectors, breadboards
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Breadboard, full size | ✓ | ✓ 63 rows | ⏳ v0.0.0 |
+| Breadboard, small / half | ✓ 30 columns | ✓ counts unconfirmed | ⏳ v0.0.0 |
+| Breadboard, mini | ✓ no power rails seen | ✓ counts unconfirmed | ⏳ v0.0.0 |
+| Wire junction | ? | ✓ beta | ⏳ v0.0.0 |
+| 8-pin header | ✓ | — | ⏳ later |
+| Terminal blocks and other connectors | ? | — | ⏳ later |
+| 741 op-amp | ✓ | — community chips only | ⏳ v0.0.2 |
+| 555 timer | ✓ | — | ⏳ v0.0.2 |
+| 556 dual timer | ✓ | — | ⏳ v0.0.2 |
+| LM339 quad comparator | ✓ | — | ⏳ v0.0.2 |
+| LM393 dual comparator | ✓ | — | ⏳ v0.0.2 |
+| 4N35 optocoupler | ✓ | ? | ⏳ v0.0.2 |
+| NPN transistor | ✓ | — | ⏳ v0.0.2 |
+| PNP transistor | ✓ | — | ⏳ v0.0.2 |
+| nMOS transistor | ✓ | — | ⏳ v0.0.2 |
+| pMOS transistor | ✓ | — | ⏳ v0.0.2 |
+| TIP120 Darlington | ✓ | — | ⏳ v0.0.2 |
+| L293D H-bridge | ✓ | ? | ⏳ v0.0.2 |
+| 74HC00 quad NAND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC02 quad NOR | ✓ | ? | ⏳ v0.0.1 |
+| 74HC04 hex inverter | ✓ | ? | ⏳ v0.0.1 |
+| 74HC08 quad AND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC10 triple 3-input NAND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC11 triple 3-input AND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC14 hex Schmitt inverter | ✓ | ? | ⏳ v0.0.1 |
+| 74HC20 dual 4-input NAND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC21 dual 4-input AND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC27 triple 3-input NOR | ✓ | ? | ⏳ v0.0.1 |
+| 74HC32 quad OR | ✓ | ? | ⏳ v0.0.1 |
+| 74HC73 dual JK flip-flop | ✓ | ? | ⏳ v0.0.1 |
+| 74HC74 dual D flip-flop | ✓ | ? | ⏳ v0.0.1 |
+| 74HC75 4-bit latch | ✓ | ? | ⏳ v0.0.1 |
+| 74HC86 quad XOR | ✓ | ? | ⏳ v0.0.1 |
+| 74HC93 4-bit counter | ✓ | ? | ⏳ v0.0.1 |
+| 74HC132 quad Schmitt NAND | ✓ | ? | ⏳ v0.0.1 |
+| 74HC283 4-bit adder | ✓ | ? | ⏳ v0.0.1 |
+| 74HC595 shift register | ✓ | ✓ chainable | ⏳ v0.0.1 |
+| 74HC165 shift register | ? | ✓ chainable | ⏳ v0.0.1 |
+| 74HC4017 decade counter | ✓ | ? | ⏳ v0.0.1 |
+| CD4511 7-segment decoder | ✓ | ? | ⏳ v0.0.1 |
+| PCF8574 I2C expander | ✓ | ? | ⏳ v0.0.1 |
+| NLSF595 LED driver | ? | ✓ | ⏳ v0.0.1 |
+| CD74HC4067 16-channel analog multiplexer | ? | ? community chip | ⏳ v0.0.2 |
+| NOT gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| Buffer (single) | ? | ? not in menu | ⏳ v0.0.1 |
+| AND gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| OR gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| XOR gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| NAND gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| NOR gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| XNOR gate (single) | ? | ✓ | ⏳ v0.0.1 |
+| 2:1 multiplexer (single) | ? | ✓ | ⏳ v0.0.1 |
+| D flip-flop (single) | ? | ✓ | ⏳ v0.0.1 |
+| DR flip-flop (single) | ? | ✓ | ⏳ v0.0.1 |
+| DSR flip-flop (single) | ? | ✓ | ⏳ v0.0.1 |
+| SR flip-flop (single) | ? | ? not in menu | ⏳ v0.0.1 |
+| Tiny Tapeout input block | ? | ✓ not in Add menu | ⏳ later |
+| Tiny Tapeout 8-bit input block | ? | ✓ not in Add menu | ⏳ later |
+| Tiny Tapeout output block | ? | ✓ not in Add menu | ⏳ later |
+| Tiny Tapeout bidirectional block | ? | ✓ not in Add menu | ⏳ later |
+| ESP-01 module | ? | ? board definition only | ⏳ v0.0.5 |
+| Blues Notecarrier A | ? | ? board definition only | ⏳ later |
+
+## Instruments
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Multimeter: volts and amperes | ✓ several per circuit | — | ⏳ v0.0.0 |
+| Multimeter: resistance | ✓ | — | ⏳ v0.0.2 |
+| Multimeter: diode, continuity, capacitance, AC | ? | — | ⏳ later |
+| Oscilloscope | ✓ 1 channel; 10 µs–0.25 s/div | — community chips only | ⏳ v0.0.2 |
+| Scope trigger, cursors, second channel, vertical setting | ? | — | ⏳ v0.0.2 |
+| Function generator | ✓ 1 Hz–1 MHz, 0–10 V, square/sine/triangle | — community chips only | ⏳ v0.0.2 |
+| Bench power supply | ✓ voltage and current limit, readouts | — | ⏳ v0.0.2 |
+| Clock generator | ? | ✓ above 100 kHz slows | ⏳ v0.0.3 |
+| Logic analyser | ? | ✓ 8 channels, edge/level trigger; no viewer | ⏳ v0.0.3 |
+| Serial plotter | ✓ in the serial monitor | ✓ | ⏳ v0.0.1 |
+| NeoPixel meter (frame rate, power) | ? | ✓ | ⏳ later |
+| PIO debugger | ? | ✓ | ⏳ v0.0.4 |
+
+## Simulation behaviour
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Runs real compiled firmware | ? | ✓ instruction by instruction | ⏳ v0.0.0 |
+| Analog solution: voltages and currents | ✓ accuracy unconfirmed | partly: basic only, no solver | ⏳ v0.0.0 resistors, LEDs; v0.0.2 full |
+| ADC reference follows the board | ? | partly: 5 V whatever the board | ⏳ v0.0.0 |
+| Current, power and voltage drop | ✓ shown by meters and supply | — | ⏳ v0.0.0 resistors, LEDs; v0.0.2 full |
+| LED over-current warning | ✓ measured current against 20 mA | — | ⏳ v0.0.0 |
+| Damage or overload on other parts | ? | — | ⏳ v0.0.2 |
+| Battery or supply short circuit | ? | — | ⏳ v0.0.0 |
+| Reverse polarity warning | ✓ | — | ⏳ v0.0.2 |
+| Too little voltage or current warning | ✓ | — | ⏳ v0.0.2 |
+| Unconnected part warning | ✓ | ✓ diagram linter | ⏳ v0.0.3 |
+| Switch bounce | ? | ✓ can be turned off | ⏳ v0.0.0 |
+| Electrical noise, floating-pin randomness | ? | ? | ⏳ later |
+| Component tolerance, temperature drift | ? | ? | ⏳ later |
+| Speed indication and simulated time | ? | ✓ time and % of real time | ⏳ v0.0.0 |
+| Simulation speed control | ? | ? | ⏳ later |
+| Run, restart, stop, pause | ✓ start and stop; debugger pause | ✓ | ⏳ v0.0.0 |
+| Interactive controls while running | ✓ | ✓ popups, keyboard, touch | ⏳ v0.0.0 |
+| Editing the circuit while running | — | ? | ⏳ later |
+| Simulation without a microcontroller | ✓ | ? | ⏳ v0.0.2 |
+| EEPROM or flash kept between runs | partly: untested | ? SD write-back only | ⏳ v0.0.0 |
+| Deterministic simulated time | ? | ✓ | ⏳ v0.0.0 |
+| Instruction-rate cap (CPU speed) | ? | partly: near 8 MHz on ESP32 | ⏳ v0.0.5 |
+| Stated accuracy limit | ✓ called an approximation | ✓ basic analog support | ⏳ v0.0.0 |
+
+## Editor
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Pictorial breadboard view | ✓ | ✓ | ⏳ v0.0.0 |
+| Schematic view | ✓ generated; editing not seen | — | ⏳ v0.0.2 |
+| Component list view | ✓ designator, quantity, settings | ? | ⏳ v0.0.3 |
+| Parts panel with categories | ✓ Basic or All | ✓ 9 categories; no MCU boards | ⏳ v0.0.0 |
+| Component search | ✓ | partly | ⏳ v0.0.0 |
+| Edit part properties in a panel | ✓ rename, hide label | partly: many only in diagram.json | ⏳ v0.0.0 |
+| Hide a part | ? | ✓ | ⏳ later |
+| Wiring by clicking or dragging | ✓ drag | ✓ click pin to pin | ⏳ v0.0.0 |
+| Wire bending and nodes | ✓ | ✓ orthogonal only | ⏳ v0.0.0 |
+| Wire colours | ✓ keys 0–9 | ✓ automatic and keys | ⏳ v0.0.0 |
+| Wire types (jumper, alligator clip) | ✓ | ? | ⏳ v0.0.0 |
+| Hidden wires | ? | ✓ | ⏳ later |
+| Delete parts and wires | ✓ | ✓ | ⏳ v0.0.0 |
+| Snapping to grid and breadboard | ? | ✓ 2.54 / 1.27 mm, rulers | ⏳ v0.0.0 |
+| Rotation | ✓ 30° steps | ✓ 90° or any angle | ⏳ v0.0.0 |
+| Mirror / flip | ? | ? | ⏳ later |
+| Move with arrow keys | ? | ✓ | ⏳ v0.0.0 |
+| Undo / redo | ? | ✓ | ⏳ v0.0.0 |
+| Duplicate | ✓ | ✓ | ⏳ v0.0.0 |
+| Copy and paste between projects | ? | ✓ with internal wires | ⏳ v0.0.0 |
+| Multi-select | ✓ Shift | ✓ Shift+click | ⏳ v0.0.0 |
+| Box selection | ? | ? | ⏳ v0.0.0 |
+| Zoom, pan, zoom to fit | ✓ | ✓ | ⏳ v0.0.0 |
+| Full screen; part help from the canvas | ? | ✓ | ⏳ later |
+| Notes and text annotations | ✓ notes, show/hide | ✓ text part | ⏳ v0.0.0 |
+| Pin names on hover | ? | ✓ | ⏳ v0.0.0 |
+| Edit the diagram as text | ? | ✓ | ⏳ v0.0.0 |
+| Keyboard shortcuts | ✓ | ✓ | ⏳ v0.0.0 |
+| Rename the design in place | ✓ | ✓ rename | ⏳ v0.0.0 |
+| Starters: circuits without a board | ✓ | ? | ⏳ v0.0.2 |
+| Starters: Arduino Uno family | ✓ with code | ✓ templates | ⏳ v0.0.0 |
+| Starters: I2C | ✓ LCD, clock display | ? | ⏳ v0.0.0 |
+| Starters: micro:bit | ✓ with code | ? | ⏳ v0.0.4 |
+| Starters: Pico | ? | ✓ | ⏳ v0.0.4 |
+| Starters: ESP32 | ? | ✓ | ⏳ v0.0.5 |
+| Starters: STM32 | ? | ✓ C031, L031 | ⏳ v0.0.6 |
+| Starters: circuit assemblies (lead to 3D design) | ✓ | ? | ⏳ later |
+| Guided lessons | ✓ circuits, Arduino, micro:bit | ? | ⏳ later |
+| Dark mode | ? | ✓ | ⏳ v0.0.0 |
+| Interface languages | ✓ 16 entries, incl. Turkish | ? English seen only | ⏳ v0.0.0 Turkish, English |
+| Mobile and tablet | partly: iPad app had no circuits (2020) | ? | ⏳ later |
+
+## Code
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Block coding (Arduino, ATtiny) | ✓ | — | ⏳ v0.0.1 |
+| Block categories and set | ? (third party says six categories) | — | ⏳ v0.0.1 |
+| I2C display blocks | ✓ | — | ⏳ v0.0.1 |
+| Blocks and generated text side by side | ✓ | — | ⏳ v0.0.1 |
+| micro:bit blocks | ✓ | ? | ⏳ v0.0.4 |
+| micro:bit Python (MakeCode style) | ✓ not MicroPython | ? | ⏳ v0.0.4 |
+| micro:bit blocks and Python side by side | ✓ | ? | ⏳ v0.0.4 |
+| Text back to blocks | — micro:bit; ? Arduino | — | ⏳ later |
+| JavaScript editor | ? | ? | ⏳ later |
+| Text editor (Arduino C++) | ✓ one sketch per board | ✓ Monaco | ⏳ v0.0.0 |
+| Board selector for code | ✓ per board | ? | ⏳ v0.0.1 |
+| Several source files | ? (third party says —) | ✓ new, upload, rename, delete | ⏳ v0.0.0 |
+| Autocomplete | ? | ✓ with #include hints | ⏳ v0.0.0 |
+| Format code | ? | ✓ | ⏳ later |
+| Compile errors shown in the editor | ✓ | ✓ F8 jumps | ⏳ v0.0.0 |
+| Editor font size | ✓ 3 sizes | ? | ⏳ later |
+| Compiling | ? where it runs | ✓ cloud; queue, paid fast builds | ⏳ v0.0.0 local arduino-cli |
+| MicroPython | ? | ✓ Pico, ESP32 | ⏳ v0.0.4 |
+| CircuitPython | ? | ✓ Pico, Franzininho WiFi | ⏳ v0.0.4 |
+| ESP-IDF | ? | ✓ | ⏳ v0.0.5 |
+| Pico SDK | ? | ✓ | ⏳ v0.0.4 |
+| STM32 HAL | ? | ✓ | ⏳ v0.0.6 |
+| Rust | ? | partly: local build only | ⏳ later |
+| Zephyr, NuttX, Sming | ? | partly: local build only | ⏳ later |
+| Assembly source | ? | ? listing view only | ⏳ later |
+| Upload to a real board from the tool | ? | partly: beta; boards unconfirmed | ⏳ v0.0.6 off by default |
+| ESP32 custom partitions | ? | ✓ web only | ⏳ v0.0.5 |
+
+## Libraries
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Built-in Arduino libraries | ✓ picker of 14 | ✓ from the core | ⏳ v0.0.0 |
+| Arduino Library Manager | ? | ✓ | ⏳ v0.0.0 |
+| libraries.txt with versions | ? | ✓ | ⏳ v0.0.0 |
+| Custom library upload | partly: paste source into sketch | ✓ paid | ⏳ v0.0.0 |
+| Local libraries folder | ? | partly: undocumented | ⏳ v0.0.0 |
+| micro:bit Python modules | partly: built-in only | ? | ⏳ v0.0.4 |
+| CircuitPython libraries | ? | ✓ Adafruit bundle | ⏳ v0.0.4 |
+| MicroPython packages | ? | partly: mpremote, VS Code | ⏳ v0.0.4 |
+| ESP-IDF components in the editor | ? | ? | ⏳ v0.0.5 |
+
+## Debugging
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Breakpoints | ✓ | partly: web beta, AVR only | ⏳ v0.0.3 |
+| Resume and step | ✓ one line | ✓ over, into, out (AVR beta) | ⏳ v0.0.3 |
+| Variables, call stack, registers | partly: hover a variable | ✓ AVR beta | ⏳ v0.0.3 |
+| micro:bit debugger | ✓ breakpoints | ? | ⏳ v0.0.4 |
+| GDB from the web page | ? | ✓ Arduino, Pico | ⏳ v0.0.3 |
+| GDB from VS Code | ? | ✓ AVR, ESP32 | ⏳ v0.0.3 |
+| GDB server from the command line | ? | ✓ | ⏳ v0.0.3 |
+| Serial monitor, send and receive | ✓ | ✓ | ⏳ v0.0.0 |
+| Serial options: line ending, baud, timestamps, log | ? | ✓ line ending, auto baud on AVR | ⏳ v0.0.0 |
+| Terminal mode (ANSI colours) | ? | ✓ | ⏳ v0.0.0 |
+| WiFi packet capture (PCAP) | ? | ✓ | ⏳ v0.0.5 |
+| Chip console and API tracing | ? | ✓ | ⏳ v0.0.5 |
+| Profiler | ? | partly: undocumented | ⏳ later |
+| RFC2217 serial server | ? | ✓ VS Code | ⏳ later |
+| Heap monitoring (ESP-IDF) | ? | ✓ | ⏳ later |
+| Problem icons on the part | ✓ | ? | ⏳ v0.0.0 |
+
+## Import and export
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Export Arduino .ino | ✓ | ✓ in the project ZIP | ⏳ v0.0.0 |
+| Export the whole project | ? | ✓ ZIP | ⏳ v0.0.0 |
+| Import a project ZIP | ? | ? | ⏳ v0.0.0 |
+| Import sketch and other files | ? paste only | ✓ upload | ⏳ v0.0.0 |
+| diagram.json import and export | ? | ✓ | ⏳ v0.0.0 |
+| wokwi.toml | ? | ✓ VS Code/CLI | ⏳ v0.0.0 import |
+| Load ready .hex / .elf | ? | ✓ | ⏳ v0.0.0 |
+| Load .uf2 | ? | ✓ | ⏳ v0.0.4 |
+| Load .bin / flasher_args.json | ? | ✓ | ⏳ v0.0.5 |
+| Export compiled firmware (.hex for AVR) | ? | ✓ compiled firmware | ⏳ v0.0.0 |
+| Export UF2 | ? | ✓ | ⏳ v0.0.4 |
+| Export ELF and assembly listing | ? | ✓ | ⏳ v0.0.3 |
+| Export micro:bit .hex | ✓ | ? | ⏳ v0.0.4 |
+| Export PCB .brd (Eagle) | ✓ | ? | ⏳ v0.0.3 |
+| Send to Autodesk Fusion | ✓ | ? | ✗ a closed product's own door; .brd serves the need |
+| Export circuit image | ✓ format not stated | ? | ⏳ v0.0.3 |
+| Export schematic PDF | ✓ | ? | ⏳ v0.0.3 |
+| Export parts list CSV | ✓ | ? | ⏳ v0.0.3 |
+| Export Gerber, KiCad, netlist, SPICE | ? | ? | ⏳ later |
+| Import a circuit (BRD, schematic, netlist, Tinkercad, Fritzing) | ? | ? | ⏳ later |
+| VCD export | ? | ✓ | ⏳ v0.0.3 |
+| Screenshot of displays (PNG) | ? | ✓ CLI and scenarios | ⏳ v0.0.3 |
+| SD card image or folder in and out | ? | ✓ CLI/VS Code | ⏳ v0.0.1 |
+| Load a custom board file | ? | ✓ board.json + SVG | ⏳ v0.0.5 |
+| Simulate PlatformIO or ESP-IDF builds | ? | partly: build output only | ⏳ later |
+
+## Extending
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Custom chips in C | ? | ✓ beta, WebAssembly | ⏳ v0.0.5 |
+| Custom chips in other languages | ? | partly: any WASM; Verilog alpha | ⏳ v0.0.5 |
+| Chip API: digital pins | ? | ✓ | ⏳ v0.0.5 |
+| Chip API: analog | ? | partly: 0–5 V | ⏳ v0.0.5 |
+| Chip API: I2C, SPI, UART devices | ? | ✓ | ⏳ v0.0.5 |
+| Chip API: virtual time and timers | ? | ✓ | ⏳ v0.0.5 |
+| Chip API: framebuffer display | ? | ✓ | ⏳ v0.0.5 |
+| Chip API: attributes and controls | ? | ✓ | ⏳ v0.0.5 |
+| Chip API: microcontroller introspection | ? | partly: undocumented | ⏳ v0.0.5 |
+| Compile a chip locally | ? | ✓ | ⏳ v0.0.5 |
+| Chips and boards by GitHub reference | ? | ✓ | ⏳ v0.0.5 |
+| diagram.json "dependencies" | ? | ? undocumented | ⏳ v0.0.5 |
+| Custom board definitions | ? | ✓ | ⏳ v0.0.5 |
+| Public API or plugins | ? | ? | ⏳ later |
+| Open source | — proprietary Autodesk service | partly: building blocks only; app closed | ⏳ v0.0.0 |
+
+## Automation
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Command line, headless run | ? | ✓ runs in Wokwi's cloud, token | ⏳ v0.0.0 |
+| Run options (expect/fail text, timeout, outputs) | ? | ✓ | ⏳ v0.0.3 |
+| Diagram linter | ? | ✓ | ⏳ v0.0.3 |
+| Scripted scenarios (YAML) | ? | ✓ alpha | ⏳ v0.0.3 |
+| Set part controls from a script | ? | partly: the documented parts | ⏳ v0.0.3 |
+| Screenshot comparison | ? | ✓ | ⏳ v0.0.3 |
+| CI (GitHub Actions, GitLab) | ? | ✓ minute quotas | ⏳ v0.0.3 |
+| CI on your own premises | ? | partly: on request | ⏳ v0.0.3 |
+| VS Code extension | ? | ✓ licence needed | ⏳ later |
+| JetBrains plugin | ? | ✓ | ⏳ later |
+| MCP server | ? | partly: experimental | ⏳ later |
+| Agent skills | ? | ✓ | ⏳ later |
+| idf.py integration | ? | ✓ ESP-IDF 6+ | ⏳ later |
+
+## Sharing, projects, classrooms, accounts, collaboration, embedding
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Edit and simulate without an account | partly: public viewer only | ✓ | ⏳ v0.0.0 |
+| Save, save a copy, rename | ✓ autosave | ✓ | ⏳ v0.0.0 |
+| Accounts | ✓ needed to edit | ✓ optional; age 13+ | ⏳ later, self-hosted first (madde 30) |
+| Cloud saving and dashboard | ✓ | ✓ | ⏳ later, self-hosted first (madde 30) |
+| Privacy levels / unlisted projects | ✓ private, link, public | partly: unlisted is paid | ⏳ later, self-hosted first (madde 30) |
+| Share by link | ✓ | ✓ | ⏳ later, self-hosted first (madde 30) |
+| Public gallery and search | ✓ | ✓ featured and latest | ⏳ later, self-hosted first (madde 30) |
+| Copy someone's public design | ✓ licence can forbid | ? save a copy exists | ⏳ later, self-hosted first (madde 30) |
+| Locked projects | ? | ? | ⏳ later, self-hosted first (madde 30) |
+| Version history | partly: class activities | ? | ⏳ later, self-hosted first (madde 30) |
+| Invite collaborators with edit rights | ✓ | ? | ⏳ later, self-hosted first (madde 30) |
+| Real-time collaboration (shared cursors, chat) | — (2021 text) | ? | ⏳ later |
+| Embed in a web page | ✓ read-only viewer | ? experimental viewer URL | ⏳ later |
+| Classrooms | ✓ up to 250 students, co-teachers | ✓ paid; class management unconfirmed | ⏳ later, self-hosted first (madde 30) |
+| Students without e-mail | ✓ | ? | ⏳ later, self-hosted first (madde 30) |
+| Safe mode for children | ✓ | ? | ⏳ later, self-hosted first (madde 30) |
+| Class activities and student work | ✓ | ? | ⏳ later, self-hosted first (madde 30) |
+| Google Classroom add-on | ✓ | ? | ⏳ later, self-hosted first (madde 30) |
+| Tiny Tapeout (design to silicon) | ? | ✓ | ⏳ later |
+| Hide your name in the editor extension | ? | ✓ VS Code | ⏳ later |
+
+## Price and limits
+
+| Capability | Tinkercad | Wokwi | EON Prova |
+|---|---|---|---|
+| Free to use | ✓ | partly: EUR 0 plan, personal non-commercial | ⏳ v0.0.0 |
+| Paid feature plans | — | ✓ EUR 7, 12, 25 a month; classroom | — none |
+| Build, CI and project quotas | ? | ✓ CI 50–2000 min per 30 days | — none |
+| Private projects free of charge | ✓ | — | ⏳ v0.0.0 |
+| Commercial use free of charge | ? | — | ⏳ v0.0.0 |
+| No broad licence taken over your work | ? | — broad, sublicensable | ⏳ v0.0.0 |
+| No telemetry | ? | — terms allow it | ⏳ v0.0.0 |
+| Works offline | ? | partly: VS Code, Pro only | ⏳ v0.0.0 |
+| Runs in a web browser | ✓ WebGL | ✓ | ⏳ later |
+
+## Beyond both
+
+What the plan promises on top of the bar. None of it exists yet.
+
+| Capability | EON Prova |
+|---|---|
+| Real firmware together with a real analog circuit in one simulation | ⏳ v0.0.2 |
+| The same input gives a bit-identical result on every run and system | ⏳ v0.0.0 |
+| Every model documents its equation, range and what it leaves out, and says "not validated" until measured | ⏳ v0.0.0 |
+| An instrument never changes the circuit it watches: meters | ⏳ v0.0.0 |
+| An instrument never changes the circuit it watches: oscilloscope | ⏳ v0.0.2 |
+| Any number of different boards in one circuit | ⏳ v0.0.1 |
+| Works offline, with no account and no telemetry | ⏳ v0.0.0 |
+| Currents and warnings with numbers on microcontroller pins | ⏳ v0.0.0 |
+| The engine as a library, a command line and WebAssembly | ⏳ v0.0.0 |
+| The machine the board controls (conveyor, robot, PLC line) | ⏳ later |
+
+## Deliberately not
+
+| What | Why |
+|---|---|
+| Send to Autodesk Fusion | It is a closed product's own door; `.brd` export serves the same need. |
+| Paid feature plans, build quotas | The tool is free and runs on your machine. The paid licences of madde 51g come last and are about closed use, not features. |
+| Telemetry | Absent, not switched off. |
+| A service hosted by the project | Accounts, sharing and classrooms hold personal data and content; nothing is hosted before madde 30's gate. A person or school runs the server edition first. |
+| Rival artwork, code and text | The table records facts; nothing is copied. |
+
+## Sources
+
+- Tinkercad: `https://www.tinkercad.com/help-center/`, `https://www.tinkercad.com/blog/`,
+  `https://www.tinkercad.com/embed/` (public viewer), `https://www.tinkercad.com/learn/circuits`,
+  `https://www.tinkercad.com/search`, `https://www.tinkercad.com/circuits`,
+  `https://www.tinkercad.com/terms`
+- Third party (Tinkercad rows marked so): `https://zbotic.in/`, `https://mjvo.github.io/tutorials/`,
+  `https://medium.com/@scientiffic/`
+- Wokwi: `https://docs.wokwi.com` (repository `wokwi/wokwi-docs`), `https://wokwi.com/` (editor,
+  pricing, classroom, platform, licence and terms pages), `https://wokwi.com/api/chips/wokwi-api.h`,
+  `https://wokwi.github.io/wokwi-boards/boards.json`
+- Repositories: `wokwi/wokwi-cli` (commit `ef93c18`), `wokwi/wokwi-boards`, `wokwi/wokwi-elements`
