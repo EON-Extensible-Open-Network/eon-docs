@@ -42,6 +42,7 @@ Both exist so the same arguments are not relitigated every six months.
 | `converter/` | EON Converter: research, plan, design, status (madde 48). |
 | `zip/` | EON Zip: research, parity table, plan, design, status (madde 49). |
 | `browser/` | EON Browser: research, plan and roadmap, status (madde 50). |
+| `prova/` | EON Prova: roadmap, parity with Tinkercad Circuits and Wokwi, status (madde 51). |
 | `policies/` | Terms, privacy, content policy, moderation and notice process, Edu institution agreement — each semver'd with an effective date (madde 11). Not written yet. |
 | `docs/` (guides) | User guides, institution deployment guides, per-role guides (madde 17) — to come. |
 

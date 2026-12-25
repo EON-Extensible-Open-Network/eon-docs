@@ -23,6 +23,7 @@ EON is an umbrella (madde 32, 42). Under it, **every service is its own product*
 | Conversion | **EON Converter** | `eon-converter-core`, `-app` | `eon-converter-core` (madde 48) |
 | Archives | **EON Zip** | `eon-zip-core`, `-app` | `eon-zip-core` (madde 49) |
 | The web | **EON Browser** | `eon-browser-core`, `-app` | `eon-browser-core`, engine-independent; the engine is Servo (madde 50) |
+| Electronics simulation | **EON Prova** | `eon-prova-spec`, `-engine`, `-core`, `-app` | `eon-prova-engine` simulates; `eon-prova-core` handles projects, import and compiling (madde 51) |
 | Audio | not yet named | none until it has a first working version (madde 43d) | — |
 
 What follows from the rule:
@@ -58,6 +59,12 @@ The licences are not uniform by accident: copyleft protects the cores, permissiv
 anyone implement the other side, the MIT SDK means an author never meets a licence question, and
 AGPL is where copyleft has teeth (madde 33). The EON Module ABI Exception exists from the first
 commit, because the DCO makes adding it later impossible.
+
+**EON Prova is the exception, twice** (madde 51). Its engine, core and app are
+`AGPL-3.0-or-later` without the module exception, and take no outside contributions until a
+contributor agreement exists, because closed licences are to be sold later. And its window is
+built with TypeScript and Vite: the circuit, code and block editors it needs are npm packages.
+The interface still has no network access, and nothing outside `eon-prova-app` needs Node.
 
 ## Rules every product keeps
 
@@ -126,5 +133,6 @@ meet through `eon-office://` links and published data, never by calling each oth
 | EON Converter | [converter/](../converter/) — research, plan, design, status |
 | EON Zip | [zip/](../zip/) — research, parity, plan, design, status |
 | EON Browser | [browser/](../browser/) — research, plan and roadmap, status |
+| EON Prova | [prova/](../prova/) — roadmap, parity, status |
 | EON Office | [office/](../office/) — roadmap, Microsoft parity audit, design notes, status |
 | EON Stream | the READMEs and changelogs of `eon-stream-app`, `-core`, `-engine` |

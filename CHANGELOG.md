@@ -2,6 +2,24 @@
 
 ## [Unreleased]
 
+### Plan v0.19 — 25 December 2026
+
+One new item, madde 51. This branch is stacked on v0.18.
+
+- **madde 51: EON Prova.** An electronics simulator, first to stand in for Tinkercad
+  Circuits and Wokwi, later for the machine the board controls. One Rust engine for the
+  window, the command line and a server, also as WebAssembly; the AVR core ported from
+  Wokwi's MIT `avr8js` with its tests; an analog solver of our own, checked against ngspice.
+  - **An exception to madde 33, stated openly:** AGPL without the module exception, and no
+    outside contributions until a contributor agreement exists, because paid licences for
+    closed use come last. Madde 33 stays as it is for every other product.
+  - **An exception to "no Node, no bundler"**, for `eon-prova-app` only.
+  - **No hosted service** before madde 30's gate; custom chips wait for a sandbox design
+    (madde 4).
+  - **Cost:** EON Stream `v1` and the other products stand still while this is built; a very
+    large scope; an emulator and a solver to maintain; an npm supply chain; one-person
+    development. Roadmap, parity table and status: `prova/`.
+
 ### Plan v0.18 — 1 December 2026
 
 No new item; madde 2 gains **EON Stream Light**. This branch is stacked on v0.17.
