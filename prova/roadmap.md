@@ -90,7 +90,7 @@ simplification made for now is written down as one.
 | 1. Record and design | madde 51, the parity table, the four repositories, the engine's design, the file format draft | reviewed |
 | 2. Engine foundation | Time, pins and nets, the AVR core, a command line | Blink and the serial port run on an Uno from the command line; the ported tests pass; the core agrees with `avr8js` step by step; two runs give identical bytes |
 | 3. Window design | Mock-ups of the interface | the owner has approved them; no interface code is written before that |
-| 4. `v0.0.0` | The Uno, breadboard and wiring, the basic parts, a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
+| 4. `v0.0.0` | The Uno, breadboard and wiring, the basic parts, voltages and currents in circuits of resistors and LEDs, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
 
 `v0.0.0` is done when:
 
@@ -109,8 +109,8 @@ the table in [parity.md](parity.md) moves with it.
 
 | Version | Aim |
 |---|---|
-| `v0.0.1` | Uno's family: Nano, Mega, ATtiny; code blocks; the common displays, motors and sensors that need no analog solver |
-| `v0.0.2` | The analog circuit: solver, power, passive and active parts, overload warnings; the multimeter, oscilloscope, function generator and power supply; schematic view |
+| `v0.0.1` | Uno's family: Nano, Mega, ATtiny; several boards in one circuit; code blocks; the displays, motors and sensors that need no model of a capacitor, coil or transistor |
+| `v0.0.2` | The full analog circuit, changing in time: capacitors, coils, transistors, op-amps, motors with a load, batteries and supplies; the oscilloscope and function generator; what an overload destroys; circuits without a board; schematic view |
 | `v0.0.3` | The debugger (breakpoints, stepping, variables, GDB), logic capture to VCD, simulation in CI with scenario files, parts list and `.brd` export |
 | `v0.0.4` | Raspberry Pi Pico and micro:bit |
 | `v0.0.5` | ESP32 family and simulated WiFi, through QEMU as a separate program; custom chips once their sandbox is designed (madde 51k) |
@@ -132,7 +132,6 @@ not when it looks right.
 | Conveyor, 3D | a physics engine (Rapier, Jolt or MuJoCo; decided by a comparison), belt, boxes, pusher, photocell, limit and inductive switches; the motor's torque drives the physics and the load comes back to the motor; fault scenarios; automatic checks such as "five boxes sorted in ten seconds" | board code sorts boxes; the same scenario gives the same result 100 times |
 | Measured against reality | a small low-voltage conveyor, the same firmware on both, parameters fitted on one set of measurements and tested on another | a report states the error under named conditions, reproducibly |
 | PLC | scan cycle, a Structured Text subset, ladder, timers, counters, edges, Modbus TCP, an external PLC program connected | the same conveyor passes the same checks under a PLC program |
-| Several boards | boards in one circuit talking over UART, SPI and I2C (the engine is designed for it from the start) | two different boards exchange data |
 | Motion systems | frequency drive, industrial servo, six-axis arm, three-axis CNC with G-code | the robot takes a part off the conveyor; the CNC path agrees with the G-code |
 | HMI and SCADA | operator screens, alarms, trends, history, user rights | an operator runs the line from the screen and a fault raises an alarm |
 | Machine vision | a virtual camera with light and noise, defective products | false accept and false reject rates are reported |
