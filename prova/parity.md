@@ -9,7 +9,7 @@ The bar (plan madde 51a): **nothing Tinkercad Circuits or Wokwi can do in electr
 Prova cannot.** Tinkercad's 3D design is outside it. This table is updated in the same pull
 request as the work. It records facts only: no rival artwork, code or text is copied.
 
-**Checked 25 December 2026.**
+**Rivals checked 25 December 2026. EON Prova column as of 26 December 2026.**
 
 - **Tinkercad Circuits:** public pages only, without signing in: the help center, the official
   blog and the public read-only viewer of published circuits. **The editable editor was not
@@ -23,7 +23,8 @@ Rivals: ✓ yes · partly (with the limit) · — no · **?** unconfirmed (not s
 it is not a "no"). "? (third party says …)" rests only on a page that is neither Autodesk's
 nor Wokwi's.
 
-EON Prova: **nothing exists yet.** ⏳ is planned, with the version it is aimed at, not
+EON Prova: ✓ on a main branch and tested (engine, core or command line; nothing is published, and most of it has no window
+yet) · partly (with the limit) · in progress · ⏳ is planned, with the version it is aimed at, not
 promised by date; "later" has no version yet, and where a rival has the capability it must get
 one before the bar is met · ✗ will not be done, with the reason · — none: deliberately absent
 
@@ -31,17 +32,17 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Arduino Uno R3 (ATmega328P) | ✓ | ✓ | ⏳ v0.0.0 |
-| GPIO, external and pin-change interrupts | ✓ I/O; ? interrupts | ✓ | ⏳ v0.0.0 |
-| Hardware timers | ? | ✓ Timer0/1/2; clock attribute | ⏳ v0.0.0 |
-| PWM | ✓ | ✓ pins 3, 5, 6, 9, 10, 11 | ⏳ v0.0.0 |
+| Arduino Uno R3 (ATmega328P) | ✓ | ✓ | partly: no ADC, SPI, I2C yet |
+| GPIO, external and pin-change interrupts | ✓ I/O; ? interrupts | ✓ | ✓ known differences from the chip (design §4.3) |
+| Hardware timers | ? | ✓ Timer0/1/2; clock attribute | ✓ known differences from the chip |
+| PWM | ✓ | ✓ pins 3, 5, 6, 9, 10, 11 | ✓ fast PWM at 0 and 255 written to registers differs |
 | ADC (analog read) | ✓ | ✓ | ⏳ v0.0.0 |
-| UART (hardware serial) | ✓ | ✓ | ⏳ v0.0.0 |
+| UART (hardware serial) | ✓ | ✓ | ✓ |
 | SoftwareSerial | partly: offered, not tested | ? (noted for ATtiny85) | ⏳ v0.0.0 |
 | I2C | ✓ | partly: master only | ⏳ v0.0.0 |
 | SPI | partly: no peripheral confirmed | partly: master only | ⏳ v0.0.0 |
-| EEPROM | partly: persistence untested | ✓ 1 KB | ⏳ v0.0.0 |
-| Watchdog | ? | ✓ | ⏳ v0.0.0 |
+| EEPROM | partly: persistence untested | ✓ 1 KB | partly: not kept between runs; known differences |
+| Watchdog | ? | ✓ | partly: known differences from the chip |
 | Sleep modes | ? | ? | ⏳ v0.0.0 |
 | Analog comparator | ? | — | ⏳ later |
 | USB device (HID and the like) | ? | ? | ⏳ later |
@@ -121,7 +122,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Blue Pill peripherals | ? | partly: ADC1 basic; no ADC2, DMA, RTC | ⏳ v0.0.6 |
 | STM32 Black Pill (F411CE) | ? | ? definition only | ⏳ v0.0.6 |
 | STM32 Nucleo-L432KC | ? | ? definition only | ⏳ v0.0.6 |
-| Several boards in one circuit | ✓ seen 3 Uno; code per board | partly: web and CLI run one; VS Code runs two ESP32 | ⏳ v0.0.1 |
+| Several boards in one circuit | ✓ seen 3 Uno; code per board | partly: web and CLI run one; VS Code runs two ESP32 | partly: Unos joined by wires, library only |
 
 ## Components — power and passive
 
@@ -136,7 +137,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | USB A plug (supply lead) | ✓ | ? | ⏳ v0.0.2 |
 | LM7805 5 V regulator | ✓ | — | ⏳ v0.0.2 |
 | LD1117V33 3.3 V regulator | ✓ | — | ⏳ v0.0.2 |
-| Resistor | ✓ free value; bands redraw | partly: pull-up/down only | ⏳ v0.0.0 |
+| Resistor | ✓ free value; bands redraw | partly: pull-up/down only | ✓ fixed value |
 | Potentiometer | ✓ value; turned while running | partly: value 0–1023 | ⏳ v0.0.0 |
 | Slide potentiometer | ? | partly: travel 15–100 mm | ⏳ v0.0.0 |
 | Ceramic capacitor | ✓ value | — | ⏳ v0.0.2 |
@@ -149,13 +150,13 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Bare thermistor | ? | — | ⏳ v0.0.1 |
 | VCC symbol | ? | ✓ voltage attribute effect unconfirmed | ⏳ v0.0.0 |
 | GND symbol | ? | ✓ | ⏳ v0.0.0 |
-| Board supply pins (5V, 3V3, VIN) | ✓ power headers | ✓ no current or drop model | ⏳ v0.0.0 |
+| Board supply pins (5V, 3V3, VIN) | ✓ power headers | ✓ no current or drop model | partly: voltage and current, no supply limit |
 
 ## Components — output
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| LED | ✓ 6 colours; 20 mA maximum | ✓ colour, label, brightness averaging | ⏳ v0.0.0 |
+| LED | ✓ 6 colours; 20 mA maximum | ✓ colour, label, brightness averaging | partly: colours, current; no brightness view in a window |
 | RGB LED | ✓ (third party says common cathode) | ✓ common anode or cathode | ⏳ v0.0.0 |
 | LED bar graph (10) | ? | ✓ | ⏳ v0.0.1 |
 | Light bulb (automotive) | ✓ | ? | ⏳ v0.0.2 |
@@ -253,9 +254,9 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Breadboard, full size | ✓ | ✓ 63 rows | ⏳ v0.0.0 |
-| Breadboard, small / half | ✓ 30 columns | ✓ counts unconfirmed | ⏳ v0.0.0 |
-| Breadboard, mini | ✓ no power rails seen | ✓ counts unconfirmed | ⏳ v0.0.0 |
+| Breadboard, full size | ✓ | ✓ 63 rows | ✓ engine; not drawn |
+| Breadboard, small / half | ✓ 30 columns | ✓ counts unconfirmed | ✓ engine; drawn for Blink |
+| Breadboard, mini | ✓ no power rails seen | ✓ counts unconfirmed | ✓ engine; not drawn |
 | Wire junction | ? | ✓ beta | ⏳ v0.0.0 |
 | 8-pin header | ✓ | — | ⏳ later |
 | Terminal blocks and other connectors | ? | — | ⏳ later |
@@ -320,7 +321,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Multimeter: volts and amperes | ✓ several per circuit | — | ⏳ v0.0.0 |
+| Multimeter: volts and amperes | ✓ several per circuit | — | in progress: readings in the engine, asking in the window |
 | Multimeter: resistance | ✓ | — | ⏳ v0.0.2 |
 | Multimeter: diode, continuity, capacitance, AC | ? | — | ⏳ later |
 | Oscilloscope | ✓ 1 channel; 10 µs–0.25 s/div | — community chips only | ⏳ v0.0.2 |
@@ -337,35 +338,35 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Runs real compiled firmware | ? | ✓ instruction by instruction | ⏳ v0.0.0 |
-| Analog solution: voltages and currents | ✓ accuracy unconfirmed | partly: basic only, no solver | ⏳ v0.0.0 resistors, LEDs; v0.0.2 full |
+| Runs real compiled firmware | ? | ✓ instruction by instruction | ✓ AVR, `.hex` and `.elf` |
+| Analog solution: voltages and currents | ✓ accuracy unconfirmed | partly: basic only, no solver | partly: static circuits of resistors and LEDs |
 | ADC reference follows the board | ? | partly: 5 V whatever the board | ⏳ v0.0.0 |
-| Current, power and voltage drop | ✓ shown by meters and supply | — | ⏳ v0.0.0 resistors, LEDs; v0.0.2 full |
-| LED over-current warning | ✓ measured current against 20 mA | — | ⏳ v0.0.0 |
+| Current, power and voltage drop | ✓ shown by meters and supply | — | partly: current and voltage, resistors and LEDs |
+| LED over-current warning | ✓ measured current against 20 mA | — | ✓ above 20 mA |
 | Damage or overload on other parts | ? | — | ⏳ v0.0.2 |
 | Battery or supply short circuit | ? | — | ⏳ v0.0.0 |
-| Reverse polarity warning | ✓ | — | ⏳ v0.0.2 |
+| Reverse polarity warning | ✓ | — | partly: an LED more than 4 V in reverse |
 | Too little voltage or current warning | ✓ | — | ⏳ v0.0.2 |
 | Unconnected part warning | ✓ | ✓ diagram linter | ⏳ v0.0.3 |
 | Switch bounce | ? | ✓ can be turned off | ⏳ v0.0.0 |
 | Electrical noise, floating-pin randomness | ? | ? | ⏳ later |
 | Component tolerance, temperature drift | ? | ? | ⏳ later |
-| Speed indication and simulated time | ? | ✓ time and % of real time | ⏳ v0.0.0 |
+| Speed indication and simulated time | ? | ✓ time and % of real time | in progress |
 | Simulation speed control | ? | ? | ⏳ later |
-| Run, restart, stop, pause | ✓ start and stop; debugger pause | ✓ | ⏳ v0.0.0 |
+| Run, restart, stop, pause | ✓ start and stop; debugger pause | ✓ | in progress |
 | Interactive controls while running | ✓ | ✓ popups, keyboard, touch | ⏳ v0.0.0 |
 | Editing the circuit while running | — | ? | ⏳ later |
 | Simulation without a microcontroller | ✓ | ? | ⏳ v0.0.2 |
 | EEPROM or flash kept between runs | partly: untested | ? SD write-back only | ⏳ v0.0.0 |
-| Deterministic simulated time | ? | ✓ | ⏳ v0.0.0 |
+| Deterministic simulated time | ? | ✓ | ✓ |
 | Instruction-rate cap (CPU speed) | ? | partly: near 8 MHz on ESP32 | ⏳ v0.0.5 |
-| Stated accuracy limit | ✓ called an approximation | ✓ basic analog support | ⏳ v0.0.0 |
+| Stated accuracy limit | ✓ called an approximation | ✓ basic analog support | partly: a model card per part |
 
 ## Editor
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Pictorial breadboard view | ✓ | ✓ | ⏳ v0.0.0 |
+| Pictorial breadboard view | ✓ | ✓ | partly: draws the built-in Blink example |
 | Schematic view | ✓ generated; editing not seen | — | ⏳ v0.0.2 |
 | Component list view | ✓ designator, quantity, settings | ? | ⏳ v0.0.3 |
 | Parts panel with categories | ✓ Basic or All | ✓ 9 categories; no MCU boards | ⏳ v0.0.0 |
@@ -382,7 +383,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Rotation | ✓ 30° steps | ✓ 90° or any angle | ⏳ v0.0.0 |
 | Mirror / flip | ? | ? | ⏳ later |
 | Move with arrow keys | ? | ✓ | ⏳ v0.0.0 |
-| Undo / redo | ? | ✓ | ⏳ v0.0.0 |
+| Undo / redo | ? | ✓ | ⏳ v0.0.0 (editing model only, not in the window) |
 | Duplicate | ✓ | ✓ | ⏳ v0.0.0 |
 | Copy and paste between projects | ? | ✓ with internal wires | ⏳ v0.0.0 |
 | Multi-select | ✓ Shift | ✓ Shift+click | ⏳ v0.0.0 |
@@ -403,8 +404,8 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Starters: STM32 | ? | ✓ C031, L031 | ⏳ v0.0.6 |
 | Starters: circuit assemblies (lead to 3D design) | ✓ | ? | ⏳ later |
 | Guided lessons | ✓ circuits, Arduino, micro:bit | ? | ⏳ later |
-| Dark mode | ? | ✓ | ⏳ v0.0.0 |
-| Interface languages | ✓ 16 entries, incl. Turkish | ? English seen only | ⏳ v0.0.0 Turkish, English |
+| Dark mode | ? | ✓ | ✓ in the first window |
+| Interface languages | ✓ 16 entries, incl. Turkish | ? English seen only | ✓ Turkish, English in the first window |
 | Mobile and tablet | partly: iPad app had no circuits (2020) | ? | ⏳ later |
 
 ## Code
@@ -445,7 +446,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 |---|---|---|---|
 | Built-in Arduino libraries | ✓ picker of 14 | ✓ from the core | ⏳ v0.0.0 |
 | Arduino Library Manager | ? | ✓ | ⏳ v0.0.0 |
-| libraries.txt with versions | ? | ✓ | ⏳ v0.0.0 |
+| libraries.txt with versions | ? | ✓ | ⏳ v0.0.0 (read at import only) |
 | Custom library upload | partly: paste source into sketch | ✓ paid | ⏳ v0.0.0 |
 | Local libraries folder | ? | partly: undocumented | ⏳ v0.0.0 |
 | micro:bit Python modules | partly: built-in only | ? | ⏳ v0.0.4 |
@@ -464,7 +465,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | GDB from the web page | ? | ✓ Arduino, Pico | ⏳ v0.0.3 |
 | GDB from VS Code | ? | ✓ AVR, ESP32 | ⏳ v0.0.3 |
 | GDB server from the command line | ? | ✓ | ⏳ v0.0.3 |
-| Serial monitor, send and receive | ✓ | ✓ | ⏳ v0.0.0 |
+| Serial monitor, send and receive | ✓ | ✓ | ✓ command line |
 | Serial options: line ending, baud, timestamps, log | ? | ✓ line ending, auto baud on AVR | ⏳ v0.0.0 |
 | Terminal mode (ANSI colours) | ? | ✓ | ⏳ v0.0.0 |
 | WiFi packet capture (PCAP) | ? | ✓ | ⏳ v0.0.5 |
@@ -482,9 +483,9 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Export the whole project | ? | ✓ ZIP | ⏳ v0.0.0 |
 | Import a project ZIP | ? | ? | ⏳ v0.0.0 |
 | Import sketch and other files | ? paste only | ✓ upload | ⏳ v0.0.0 |
-| diagram.json import and export | ? | ✓ | ⏳ v0.0.0 |
-| wokwi.toml | ? | ✓ VS Code/CLI | ⏳ v0.0.0 import |
-| Load ready .hex / .elf | ? | ✓ | ⏳ v0.0.0 |
+| diagram.json import and export | ? | ✓ | partly: import, library only |
+| wokwi.toml | ? | ✓ VS Code/CLI | ✓ import, library only |
+| Load ready .hex / .elf | ? | ✓ | ✓ command line |
 | Load .uf2 | ? | ✓ | ⏳ v0.0.4 |
 | Load .bin / flasher_args.json | ? | ✓ | ⏳ v0.0.5 |
 | Export compiled firmware (.hex for AVR) | ? | ✓ compiled firmware | ⏳ v0.0.0 |
@@ -528,7 +529,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Command line, headless run | ? | ✓ runs in Wokwi's cloud, token | ⏳ v0.0.0 |
+| Command line, headless run | ? | ✓ runs in Wokwi's cloud, token | partly: runs a compiled program, not a project |
 | Run options (expect/fail text, timeout, outputs) | ? | ✓ | ⏳ v0.0.3 |
 | Diagram linter | ? | ✓ | ⏳ v0.0.3 |
 | Scripted scenarios (YAML) | ? | ✓ alpha | ⏳ v0.0.3 |
@@ -583,19 +584,19 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 
 ## Beyond both
 
-What the plan promises on top of the bar. None of it exists yet.
+What the plan promises on top of the bar.
 
 | Capability | EON Prova |
 |---|---|
 | Real firmware together with a real analog circuit in one simulation | ⏳ v0.0.2 |
-| The same input gives a bit-identical result on every run and system | ⏳ v0.0.0 |
-| Every model documents its equation, range and what it leaves out, and says "not validated" until measured | ⏳ v0.0.0 |
-| An instrument never changes the circuit it watches: meters | ⏳ v0.0.0 |
+| The same input gives a bit-identical result on every run and system | partly: Windows and WebAssembly; others unconfirmed |
+| Every model documents its equation, range and what it leaves out, and says "not validated" until measured | ✓ for the parts that exist |
+| An instrument never changes the circuit it watches: meters | ✓ engine readings have no effect |
 | An instrument never changes the circuit it watches: oscilloscope | ⏳ v0.0.2 |
 | Any number of different boards in one circuit | ⏳ v0.0.1 |
 | Works offline, with no account and no telemetry | ⏳ v0.0.0 |
-| Currents and warnings with numbers on microcontroller pins | ⏳ v0.0.0 |
-| The engine as a library, a command line and WebAssembly | ⏳ v0.0.0 |
+| Currents and warnings with numbers on microcontroller pins | ✓ |
+| The engine as a library, a command line and WebAssembly | partly: WebAssembly checked by hand |
 | The machine the board controls (conveyor, robot, PLC line) | ⏳ later |
 
 ## Deliberately not

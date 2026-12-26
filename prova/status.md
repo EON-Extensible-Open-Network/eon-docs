@@ -5,35 +5,34 @@ SPDX-FileCopyrightText: 2026 EON contributors
 
 # EON Prova — status
 
-**As of 25 December 2026.** Plan madde 51; [roadmap](roadmap.md), [parity](parity.md).
+**As of 26 December 2026.** Plan madde 51; [roadmap](roadmap.md), [parity](parity.md).
 
-**Nothing can be simulated yet.** Milestone 1 (record and design) is written and in review.
+**Pre-alpha, nothing is published.** An Arduino Uno with resistors, LEDs and breadboards can be simulated from the library and
+the command line. Milestone 2 (the engine's foundation) is in place on the main branches; parts of milestone 3 exist.
 
 ## What exists
 
+On a main branch of a local repository, with tests:
+
 | Repository | State |
 |---|---|
-| `eon-prova-spec` | First draft of the project file (`v0`, unstable): schema, rules, the mapping to Wokwi, examples that must pass and examples that must fail. |
-| `eon-prova-engine` | The design (`docs/architecture.md`). The crate is empty. |
-| `eon-prova-core` | Scaffold. The crate is empty. |
-| `eon-prova-app` | Scaffold. The command line answers `--version` and `--help`, nothing else. |
+| `eon-prova-spec` | First draft of the project file (`v0`, unstable): schema, rules, the mapping to Wokwi, examples that must pass and fail. |
+| `eon-prova-engine` | Uno (digital pins, timers, PWM, serial), two boards joined by wires, static solver, resistor, LED, breadboards, voltage and current readings, diagnostics. |
+| `eon-prova-core` | Read, check and save project files; import of a Wokwi project with a report. No export, no compiling, no ZIP. |
+| `eon-prova-app` | `eon-prova run` on a compiled program. A first window that draws the built-in Blink example. Running it and asking a wire in the window is **in progress**. |
 
-The four are local. They are opened on GitHub with their first working content (madde 43d), so
-their CI has never run: **Linux, macOS and ARM64 are unconfirmed.**
+**Not simulated:** capacitors and everything else that changes with time, buttons, the ADC, SPI and I2C.
 
-## What was tried for the design
+## How far it is checked
 
-With throw-away code, not kept:
-
-- A partial Rust port of `avr8js` (processor, three ports, three timers, serial transmitter)
-  kept the same state as the original in the programs compared. **This does not validate a
-  port.** SPI, I²C, ADC, EEPROM, watchdog, serial reception, external and pin-change
-  interrupts and seven instructions were not run, and neither was any program built by a real
-  Arduino compiler.
-- The solver method was tried on one capacitor with a resistor and a diode, not on
-  transistors, coils or oscillators.
-
-The full list, with numbers, is in the design's §4.3 and appendix.
+- Engine, Windows x86-64, `cargo test --workspace`: 576 passed, 0 failed, 59 ignored (58 known differences from the chip, listed
+  in the design's §4.3, and one test that needs files not committed). Core, `cargo test`: 74 passed, 0 failed.
+- The chip agrees with a patched `avr8js` on 26 programs. That compares two simulators, **not a real board**.
+- The same trace hash over 100 runs, natively and in WebAssembly.
+- App: its command-line tests against the current engine with the recorded programs are **unconfirmed**.
+- CI has never run: **Linux, macOS and ARM64 are unconfirmed.**
+- Speed budget not met everywhere: two boards that talk without a pause 2.9× real time (budget 3×); a bare pin edge about 85 ns (budget 40).
+- The dynamic (time-dependent) solver is unproven.
 
 ## Known gaps
 
@@ -43,10 +42,9 @@ The full list, with numbers, is in the design's §4.3 and appendix.
 - Several geometry facts of Wokwi's file (pixels per millimetre, the point a part turns
   about) are guesses until projects are imported and compared; `eon-prova-spec/docs/wokwi.md` marks
   them.
-- Datasheet values in the design are from memory, and are checked when each model is written.
+- Datasheet values in the design were written from memory; each model states its sources in its model card, and values without one say "estimated".
 
 ## Next
 
-Milestone 2: the engine's foundation. Blink and the serial port run on an Uno from the
-command line, the ported tests pass, the core agrees with `avr8js` step by step, and two runs
-give identical bytes.
+Finish the window's run-and-ask slice, then placing and wiring in the window, then save and open. The known chip
+differences are fixed one by one. Then the report of milestone 2 and the proposal for milestone 3.
