@@ -122,7 +122,7 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Blue Pill peripherals | ? | partly: ADC1 basic; no ADC2, DMA, RTC | ⏳ v0.0.6 |
 | STM32 Black Pill (F411CE) | ? | ? definition only | ⏳ v0.0.6 |
 | STM32 Nucleo-L432KC | ? | ? definition only | ⏳ v0.0.6 |
-| Several boards in one circuit | ✓ seen 3 Uno; code per board | partly: web and CLI run one; VS Code runs two ESP32 | partly: Unos joined by wires, library only |
+| Several boards in one circuit | ✓ seen 3 Uno; code per board | partly: web and CLI run one; VS Code runs two ESP32 | partly: Unos joined by wires; the command line joins two by serial |
 
 ## Components — power and passive
 
