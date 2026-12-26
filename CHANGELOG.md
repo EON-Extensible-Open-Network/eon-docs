@@ -6,8 +6,8 @@
 
 - **madde 51o: EON Prova designs boards before it simulates machines.** After parity with
   Tinkercad Circuits and Wokwi come the schematic, the circuit board and the files for a
-  manufacturer, as KiCad and EasyEDA offer them (`prova/roadmap.md`, `v0.0.7` to `v0.0.11`).
-  It costs: the machine simulation starts five versions later.
+  manufacturer, as KiCad and EasyEDA offer them (`prova/roadmap.md`, `v0.0.7` to `v0.0.12`).
+  It costs: the machine simulation starts six versions later.
 
 ### Plan v0.19 — 25 December 2026
 

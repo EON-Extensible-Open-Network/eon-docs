@@ -605,10 +605,10 @@ add-ons for it, named in the Simulation table.
 | Schematic and board kept in step, both ways | ✓ with cross-probing | ? | ⏳ v0.0.8 |
 | Wires, junctions and net labels | ✓ local, global, hierarchical labels | ✓ with off-page connectors | ⏳ v0.0.7 |
 | Several sheets and buses | ✓ | ✓ up to 500 pages (vendor figure) | ⏳ v0.0.10 |
-| Hierarchical sheets | ✓ a sheet can be reused | ✓ multi-level; Standard — | ⏳ later |
-| Reusable circuit and layout blocks | ✓ new in 10 | ✓ | ⏳ later |
+| Hierarchical sheets | ✓ a sheet can be reused | ✓ multi-level; Standard — | ⏳ v0.0.10 |
+| Reusable circuit and layout blocks | ✓ new in 10 | ✓ | ⏳ v0.0.10 |
 | Automatic part numbering | ✓ | ✓ Standard ? | ⏳ v0.0.7 |
-| Net classes | ✓ | ? | ⏳ later |
+| Net classes | ✓ | ? | ⏳ v0.0.8 |
 | Assembly variants | ✓ new in 10 | ✓ | ⏳ v0.0.11 |
 | Choose which pin goes to which pad | — matched by number; 11: mapping | ? | ⏳ v0.0.7 |
 
@@ -619,9 +619,9 @@ add-ons for it, named in the Simulation table.
 | Ready symbols and footprints | ✓ thousands; exact total ? | ✓ over 1.4 million (vendor figure) | ⏳ v0.0.7, for the parts the simulator has |
 | One part joins symbol, footprint and 3D body | ✓ | ✓ | ⏳ v0.0.7 |
 | Symbol and footprint editors | ✓ | partly: symbols; footprint editor ? | ⏳ v0.0.10 |
-| Personal, team or project libraries | ✓ global and per project | ✓ personal and team | ⏳ later |
+| Personal, team or project libraries | ✓ global and per project | ✓ personal and team | ⏳ v0.0.10 personal and project; team later (madde 30) |
 | Public library fed by users | ? | ✓ | ⏳ later, self-hosted first (madde 30) |
-| Database libraries; reading other tools' libraries | ✓ both | ? | ⏳ later |
+| Database libraries; reading other tools' libraries | ✓ both | ? | ⏳ v0.0.12 |
 | Supplier part numbers on a part | partly: fields you fill in | ✓ LCSC number with datasheet and price | ⏳ v0.0.9 |
 | Live supplier stock and price in the editor | ? | partly: price; users report stock mismatches | ✗ needs a supplier's service and catalogue, which EON Prova does not collect |
 | Whole library usable offline | ? | partly: about 10,000 common parts | ⏳ v0.0.7, for its own parts |
@@ -635,17 +635,17 @@ add-ons for it, named in the Simulation table.
 | Push-and-shove routing | ✓ | ✓ Standard — | ⏳ v0.0.11 |
 | Two copper layers with vias | ✓ | ✓ | ⏳ v0.0.8 |
 | Four and more copper layers | ✓ up to 32 | ✓ maximum ?; Standard up to 6 | ⏳ v0.0.11 |
-| Blind, buried and micro vias | ✓ | partly: blind and buried; micro ? | ⏳ later |
-| Stackup with materials and thickness | ✓ | ? | ⏳ later |
+| Blind, buried and micro vias | ✓ | partly: blind and buried; micro ? | ⏳ v0.0.11 |
+| Stackup with materials and thickness | ✓ | ? | ⏳ v0.0.11 |
 | Differential pairs and length matching | ✓ | ✓ Standard partly | ⏳ v0.0.11 |
 | Copper areas | ✓ | ✓ | ⏳ v0.0.8 |
-| Teardrops and via stitching | ✓ teardrops; stitching from 11 | partly: teardrops; stitching ? | ⏳ later |
-| Built-in autorouter | — finishes one track only | ✓ two engines | ✗ no router of our own; an outside program is used |
+| Teardrops and via stitching | ✓ teardrops; stitching from 11 | partly: teardrops; stitching ? | ⏳ v0.0.10 |
+| Built-in autorouter | — finishes one track only | ✓ two engines | ⏳ later: very large; an outside program comes first |
 | Autorouting by an outside program | ✓ DSN out, SES in | ✓ DSN out, SES in | ⏳ v0.0.10 |
 | Panels | ? | ✓ | ⏳ v0.0.10 |
-| Several boards in one project | — an open request | ✓ | ⏳ later |
-| Flexible boards | ? rigid-flex regions are an open request | ✓ | ⏳ later |
-| Calculators (track width, via, regulator and others) | ✓ nine | ? | ⏳ later |
+| Several boards in one project | — an open request | ✓ | ⏳ v0.0.12 |
+| Flexible boards | ? rigid-flex regions are an open request | ✓ | ⏳ v0.0.12 |
+| Calculators (track width, via, regulator and others) | ✓ nine | ? | ⏳ v0.0.8 |
 
 ### Checking
 
@@ -654,7 +654,7 @@ add-ons for it, named in the Simulation table.
 | Electrical rule check | ✓ | partly: design check; a full one ? | ⏳ v0.0.7 |
 | Design rule check | ✓ | ✓ | ⏳ v0.0.8 |
 | Ready rule limits per manufacturer | ? | ? | ⏳ v0.0.8 |
-| Own design rules | ✓ rule language and graphical editor | ✓ per net | ⏳ later |
+| Own design rules | ✓ rule language and graphical editor | ✓ per net | ⏳ v0.0.10 |
 | Viewer for the manufacturing files | ✓ Gerber and drill | ? | ⏳ v0.0.9 preview |
 
 ### 3D
@@ -663,8 +663,8 @@ add-ons for it, named in the Simulation table.
 |---|---|---|---|
 | 3D view of the board | ✓ | ✓ | ⏳ v0.0.8 |
 | STEP export of the board | ✓ | ✓ Standard — | ⏳ v0.0.11 |
-| Other 3D formats | ✓ VRML, GLB, STL and others | ✓ OBJ | ⏳ later |
-| Enclosure drawn from the board | ? | ✓ with STL, STEP and OBJ export; Standard — | ⏳ later |
+| Other 3D formats | ✓ VRML, GLB, STL and others | ✓ OBJ | ⏳ v0.0.12 |
+| Enclosure drawn from the board | ? | ✓ with STL, STEP and OBJ export; Standard — | ⏳ v0.0.12 |
 
 ### Manufacturing
 
@@ -675,7 +675,7 @@ add-ons for it, named in the Simulation table.
 | Parts list (BOM) | ✓ | ✓ CSV, XLSX | ⏳ v0.0.3 |
 | Export presets per manufacturer | ? | ? | ⏳ v0.0.9 |
 | IPC-2581 and ODB++ | ✓ both | partly: ODB++; IPC-2581 ?; Standard — | ⏳ v0.0.11 |
-| PDF, SVG or DXF drawings of the board | ✓ | partly: PDF and DXF; SVG in Standard only | ⏳ later |
+| PDF, SVG or DXF drawings of the board | ✓ | partly: PDF and DXF; SVG in Standard only | ⏳ v0.0.9 |
 | Order sent to a manufacturer from the editor | — community plugins only | ✓ one step to JLCPCB | ✗ the program sends nothing; you upload the files |
 | Assembly and prototype builds | — | ✓ JLCPCB assembly; 2 free prototypes a month | — none: a manufacturer's service |
 
@@ -686,8 +686,8 @@ add-ons for it, named in the Simulation table.
 | Runs compiled microcontroller firmware by itself | — only through a third-party add-on (PCBSim: ESP32; STM32 in progress) | — a third-party extension claims it, not verified | partly: Arduino Uno, command line |
 | Buttons and displays live during a run | ? | partly: entry-level real-time engine (SimulIDE) | ⏳ v0.0.0 |
 | SPICE circuit simulation with waveforms | ✓ ngspice | ✓ NGSpice | ⏳ v0.0.2 |
-| AC, noise, S-parameter and other analyses | ✓ | partly: AC and others; full list ? | ⏳ later |
-| Your own SPICE and IBIS models | ✓ both | partly: SPICE; IBIS — | ⏳ later |
+| AC, noise, S-parameter and other analyses | ✓ | partly: AC and others; full list ? | ⏳ v0.0.12 |
+| Your own SPICE and IBIS models | ✓ both | partly: SPICE; IBIS — | ⏳ v0.0.12 |
 
 ### Import and export
 
@@ -697,10 +697,10 @@ add-ons for it, named in the Simulation table.
 | Import KiCad projects | ✓ its own format | ✓ below version 10 | ⏳ v0.0.10 |
 | Import Eagle projects | ✓ 6 and later | ✓ 6 and later | ⏳ v0.0.10 |
 | Import a person's own EasyEDA project | ✓ Standard and Pro files | ✓ its own format | ⏳ v0.0.10 |
-| Import Altium | ✓ | ✓ ASCII only | ⏳ later |
-| Import PADS, Allegro, CADSTAR, OrCAD, LTspice | ✓ OrCAD from 11 | partly: PADS, Allegro, OrCAD; others ? | ⏳ later |
+| Import Altium | ✓ | ✓ ASCII only | ⏳ v0.0.12 |
+| Import PADS, Allegro, CADSTAR, OrCAD, LTspice | ✓ OrCAD from 11 | partly: PADS, Allegro, OrCAD; others ? | ⏳ v0.0.12 |
 | Export a KiCad project | ✓ its own format | — | ⏳ v0.0.9 |
-| Export to Altium or PADS | ? | ✓ fidelity not guaranteed | ⏳ later |
+| Export to Altium or PADS | ? | ✓ fidelity not guaranteed | ⏳ v0.0.12 |
 | Export netlist and SPICE netlist | ✓ | partly: board netlist; SPICE ? | ⏳ v0.0.7 |
 | Export schematic PDF | ? | ✓ | ⏳ v0.0.3 |
 
@@ -708,15 +708,15 @@ add-ons for it, named in the Simulation table.
 
 | Capability | KiCad | EasyEDA | EON Prova |
 |---|---|---|---|
-| Command line for checks and exports | ✓ kicad-cli | ✓ claimed by the vendor; extent ? | ⏳ later |
-| Scripting and installable extensions | ✓ IPC API, content manager | ✓ JavaScript, marketplace | ⏳ later |
+| Command line for checks and exports | ✓ kicad-cli | ✓ claimed by the vendor; extent ? | ⏳ v0.0.9 |
+| Scripting and installable extensions | ✓ IPC API, content manager | ✓ JavaScript, marketplace | ⏳ v0.0.12, after the sandbox design (madde 4) |
 
 ### Working together, platforms and price
 
 | Capability | KiCad | EasyEDA | EON Prova |
 |---|---|---|---|
-| Git built into the program | ✓ | ? | ⏳ later |
-| Visual compare and merge of designs | — in 10; 11: added | ? | ⏳ later |
+| Git built into the program | ✓ | ? | ⏳ v0.0.12 |
+| Visual compare and merge of designs | — in 10; 11: added | ? | ⏳ v0.0.12 |
 | Version history | ✓ through Git | ✓ | ⏳ later, self-hosted first (madde 30) |
 | Teams and editing together | ? | partly: teams and permissions; not the same document at once | ⏳ later, self-hosted first (madde 30) |
 | Works offline without an account | ? | partly: fewer parts, no collaboration | ⏳ v0.0.0 |
