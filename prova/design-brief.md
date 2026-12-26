@@ -11,6 +11,26 @@ what the mock-ups should show and why. Facts about rivals come from [parity.md](
 Tinkercad's editable editor has not been opened, so statements about it are limited to its
 help pages and public viewer.
 
+## Changed after the owner tried it, 26 December 2026
+
+These replace what the rest of this page says about the same thing.
+
+- **One properties panel, always in the same place.** Whatever is selected, part or wire, its
+  name, values, warnings, settings and buttons stand there. Rows and buttons keep their place
+  while values change and warnings come and go. The reading on the wire itself stays; no text or
+  button floats beside it any more.
+- **Parts are chosen by picture.** The left button opens a drawer of small pictures with the
+  name below, in groups, with search. The picture is the part's own drawing.
+- **Grid or free.** The person chooses whether parts move on a grid or freely; over a
+  breadboard, legs always go into holes. A part that is dragged moves itself, with its wires, not
+  a ghost of it.
+- **The bench follows at the edge.** Holding a part or a wire's end, pushing the pointer against
+  or past the edge of the bench moves the view, faster the further it is pushed. Near the edge,
+  without touching it, nothing moves.
+- **Wires can be pinned down.** While a wire is being drawn, a right click on an empty place
+  fixes it there, like a drawing pin. A right click on a finished wire adds such a point, which
+  can be dragged and removed.
+
 ## What the window is for
 
 Someone has a board, a few parts and a program, and wants to know: **does it work, and if

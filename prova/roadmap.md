@@ -91,7 +91,7 @@ simplification made for now is written down as one.
 | 1. Record and design | madde 51, the parity table, the four repositories, the engine's design, the file format draft | reviewed |
 | 2. Engine foundation | Time, pins and nets, the AVR core, a command line | Blink and the serial port run on an Uno from the command line; the ported tests pass; the core agrees with `avr8js` step by step; two runs give identical bytes |
 | 3. Window design | Mock-ups of the interface | the owner has approved them; no interface code is written before that |
-| 4. `v0.0.0` | The Uno, breadboard and wiring, the basic parts, voltages and currents in circuits of resistors and LEDs, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
+| 4. `v0.0.0` | The Uno, breadboard and wiring with wires that can be bent and pinned down, the basic parts, voltages and currents in circuits of resistors and LEDs, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
 
 `v0.0.0` is done when:
 
@@ -111,11 +111,38 @@ the table in [parity.md](parity.md) moves with it.
 | Version | Aim |
 |---|---|
 | `v0.0.1` | Uno's family: Nano, Mega, ATtiny; several boards in one circuit; code blocks; the displays, motors and sensors that need no model of a capacitor, coil or transistor |
-| `v0.0.2` | The full analog circuit, changing in time: capacitors, coils, transistors, op-amps, motors with a load, batteries and supplies; the oscilloscope and function generator; what an overload destroys; circuits without a board; schematic view |
+| `v0.0.2` | The full analog circuit, changing in time: capacitors, coils, transistors, op-amps, motors with a load, batteries and supplies; the oscilloscope and function generator; what an overload destroys (see "When parts break"); circuits without a board; schematic view |
 | `v0.0.3` | The debugger (breakpoints, stepping, variables, GDB), logic capture to VCD, simulation in CI with scenario files, parts list and `.brd` export |
 | `v0.0.4` | Raspberry Pi Pico and micro:bit |
 | `v0.0.5` | ESP32 family and simulated WiFi, through QEMU as a separate program; custom chips once their sandbox is designed (madde 51k) |
 | `v0.0.6` | STM32; upload to a real board, asked for in every session |
+
+### When parts break
+
+Owner's order of 26 December 2026: burning, bursting and failing is simulated for nearly every
+object, not only for the LED and the resistor: boards and their pins, supplies, wires,
+breadboards, chips, capacitors, motors, batteries.
+
+- **Every object has limits.** It starts with ordinary default values (a resistor's power, an
+  LED's current and reverse voltage, a pin's and a board's current, a wire's current, a
+  capacitor's voltage), each with its source or marked as estimated. The person can change every
+  one of them in the properties panel, and the project keeps the change.
+- **Damage takes time and depends on how much too much it is.** Heat builds up and cools down; a
+  short pulse does not do what a second of overload does.
+- **What happens afterwards belongs to the circuit.** A burnt LED is open, a failed chip may be
+  a short: the rest of the circuit is calculated with it.
+- **It is seen and explained:** discolouring, smoke, a flash, a burst; and in words what failed,
+  why, with which numbers, and what would have prevented it. Reduced motion shows it still.
+- **It can be undone:** "replace the part" or a restart; damage can be switched off for a circuit.
+- Every damage model has its model card and says "not validated" until measured, like all others.
+  It teaches caution and never shows that a real circuit is safe.
+
+| Version | What |
+|---|---|
+| `v0.0.0` | warnings with numbers for the parts it has; nothing breaks yet |
+| `v0.0.1` | the limits as properties of every part, with defaults and changeable; warnings use them |
+| `v0.0.2` | heat and damage for LED, resistor, pin, board, supply, wire and breadboard, then for each part that comes with the full analog circuit: capacitors, transistors, motors, batteries |
+| after that | a new part comes with its limits and its way of failing, or says that it has none |
 
 ### Code gets to a board three ways
 

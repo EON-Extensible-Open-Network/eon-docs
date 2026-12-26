@@ -346,6 +346,8 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | Current, power and voltage drop | ✓ shown by meters and supply | — | partly: current and voltage, resistors and LEDs |
 | LED over-current warning | ✓ measured current against 20 mA | — | ✓ above 20 mA |
 | Damage or overload on other parts | ? | — | ⏳ v0.0.2 |
+| Limits of every part changeable by the person, with defaults | ? | — | ⏳ v0.0.1 |
+| Damage to boards, pins, wires and breadboards | ? | — | ⏳ v0.0.2 |
 | Battery or supply short circuit | ? | — | ⏳ v0.0.0 |
 | Reverse polarity warning | ✓ | — | partly: an LED more than 4 V in reverse |
 | Too little voltage or current warning | ✓ | — | ⏳ v0.0.2 |
