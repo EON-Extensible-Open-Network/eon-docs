@@ -3,13 +3,15 @@ SPDX-License-Identifier: CC-BY-SA-4.0
 SPDX-FileCopyrightText: 2026 EON contributors
 -->
 
-# EON Prova — parity with Tinkercad Circuits and Wokwi
+# EON Prova — parity with Tinkercad Circuits, Wokwi, KiCad and EasyEDA
 
 The bar (plan madde 51a): **nothing Tinkercad Circuits or Wokwi can do in electronics that EON
-Prova cannot.** Tinkercad's 3D design is outside it. This table is updated in the same pull
+Prova cannot.** Tinkercad's 3D design is outside it. A second bar, KiCad and EasyEDA (madde
+51o), comes after it and has a part of its own below. This table is updated in the same pull
 request as the work. It records facts only: no rival artwork, code or text is copied.
 
-**Rivals checked 25 December 2026. EON Prova column as of 26 December 2026.**
+**Tinkercad and Wokwi checked 25 December 2026; KiCad and EasyEDA checked 26 December 2026.
+EON Prova column as of 26 December 2026.**
 
 - **Tinkercad Circuits:** public pages only, without signing in: the help center, the official
   blog and the public read-only viewer of published circuits. **The editable editor was not
@@ -25,8 +27,8 @@ nor Wokwi's.
 
 EON Prova: ✓ on a main branch and tested (engine, core or command line; nothing is published, and most of it has no window
 yet) · partly (with the limit) · in progress · ⏳ is planned, with the version it is aimed at, not
-promised by date; "later" has no version yet, and where a rival has the capability it must get
-one before the bar is met · ✗ will not be done, with the reason · — none: deliberately absent
+promised by date; "later" has no version yet, and where Tinkercad or Wokwi has the capability
+it must get one before the bar of madde 51a is met · ✗ will not be done, with the reason · — none: deliberately absent
 
 ## Boards and microcontrollers
 
@@ -497,8 +499,11 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Export circuit image | ✓ format not stated | ? | ⏳ v0.0.3 |
 | Export schematic PDF | ✓ | ? | ⏳ v0.0.3 |
 | Export parts list CSV | ✓ | ? | ⏳ v0.0.3 |
-| Export Gerber, KiCad, netlist, SPICE | ? | ? | ⏳ later |
-| Import a circuit (BRD, schematic, netlist, Tinkercad, Fritzing) | ? | ? | ⏳ later |
+| Export netlist and SPICE | ? | ? | ⏳ v0.0.7 |
+| Export Gerber | ? | ? | ⏳ v0.0.9 |
+| Export a KiCad project | ? | ? | ⏳ v0.0.9 |
+| Import a KiCad or Eagle project (BRD, schematic) | ? | ? | ⏳ v0.0.10 |
+| Import a circuit (netlist, Tinkercad, Fritzing) | ? | ? | ⏳ later |
 | VCD export | ? | ✓ | ⏳ v0.0.3 |
 | Screenshot of displays (PNG) | ? | ✓ CLI and scenarios | ⏳ v0.0.3 |
 | SD card image or folder in and out | ? | ✓ CLI/VS Code | ⏳ v0.0.1 |
@@ -582,9 +587,150 @@ one before the bar is met · ✗ will not be done, with the reason · — none: 
 | Works offline | ? | partly: VS Code, Pro only | ⏳ v0.0.0 |
 | Runs in a web browser | ✓ WebGL | ✓ | ⏳ later |
 
-## Beyond both
+## KiCad and EasyEDA: circuit and board design
 
-What the plan promises on top of the bar.
+The second bar (madde 51o), taken on after the first; versions are those of
+[roadmap.md](roadmap.md). EasyEDA means the Pro edition; Standard is named where it differs.
+"11:" marks what is announced for KiCad 11 and is not in the stable 10.0.9. A "?" means the
+research did not confirm it, not that the program lacks it.
+
+Neither KiCad nor EasyEDA runs compiled microcontroller firmware by itself. Third parties offer
+add-ons for it, named in the Simulation table.
+
+### Schematic
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Editable schematic | ✓ | ✓ | ⏳ v0.0.7 |
+| Schematic and board kept in step, both ways | ✓ with cross-probing | ? | ⏳ v0.0.8 |
+| Wires, junctions and net labels | ✓ local, global, hierarchical labels | ✓ with off-page connectors | ⏳ v0.0.7 |
+| Several sheets and buses | ✓ | ✓ up to 500 pages (vendor figure) | ⏳ v0.0.10 |
+| Hierarchical sheets | ✓ a sheet can be reused | ✓ multi-level; Standard — | ⏳ later |
+| Reusable circuit and layout blocks | ✓ new in 10 | ✓ | ⏳ later |
+| Automatic part numbering | ✓ | ✓ Standard ? | ⏳ v0.0.7 |
+| Net classes | ✓ | ? | ⏳ later |
+| Assembly variants | ✓ new in 10 | ✓ | ⏳ v0.0.11 |
+| Choose which pin goes to which pad | — matched by number; 11: mapping | ? | ⏳ v0.0.7 |
+
+### Parts and libraries
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Ready symbols and footprints | ✓ thousands; exact total ? | ✓ over 1.4 million (vendor figure) | ⏳ v0.0.7, for the parts the simulator has |
+| One part joins symbol, footprint and 3D body | ✓ | ✓ | ⏳ v0.0.7 |
+| Symbol and footprint editors | ✓ | partly: symbols; footprint editor ? | ⏳ v0.0.10 |
+| Personal, team or project libraries | ✓ global and per project | ✓ personal and team | ⏳ later |
+| Public library fed by users | ? | ✓ | ⏳ later, self-hosted first (madde 30) |
+| Database libraries; reading other tools' libraries | ✓ both | ? | ⏳ later |
+| Supplier part numbers on a part | partly: fields you fill in | ✓ LCSC number with datasheet and price | ⏳ v0.0.9 |
+| Live supplier stock and price in the editor | ? | partly: price; users report stock mismatches | ✗ needs a supplier's service and catalogue, which EON Prova does not collect |
+| Whole library usable offline | ? | partly: about 10,000 common parts | ⏳ v0.0.7, for its own parts |
+| Library licence leaves your design free | ✓ CC-BY-SA 4.0 with a design exception | ? no clause on use elsewhere; copying restricted | ⏳ v0.0.7 |
+
+### Board
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Routing by hand with collision handling | ✓ highlight, walk around | ✓ | ⏳ v0.0.8 |
+| Push-and-shove routing | ✓ | ✓ Standard — | ⏳ v0.0.11 |
+| Two copper layers with vias | ✓ | ✓ | ⏳ v0.0.8 |
+| Four and more copper layers | ✓ up to 32 | ✓ maximum ?; Standard up to 6 | ⏳ v0.0.11 |
+| Blind, buried and micro vias | ✓ | partly: blind and buried; micro ? | ⏳ later |
+| Stackup with materials and thickness | ✓ | ? | ⏳ later |
+| Differential pairs and length matching | ✓ | ✓ Standard partly | ⏳ v0.0.11 |
+| Copper areas | ✓ | ✓ | ⏳ v0.0.8 |
+| Teardrops and via stitching | ✓ teardrops; stitching from 11 | partly: teardrops; stitching ? | ⏳ later |
+| Built-in autorouter | — finishes one track only | ✓ two engines | ✗ no router of our own; an outside program is used |
+| Autorouting by an outside program | ✓ DSN out, SES in | ✓ DSN out, SES in | ⏳ v0.0.10 |
+| Panels | ? | ✓ | ⏳ v0.0.10 |
+| Several boards in one project | — an open request | ✓ | ⏳ later |
+| Flexible boards | ? rigid-flex regions are an open request | ✓ | ⏳ later |
+| Calculators (track width, via, regulator and others) | ✓ nine | ? | ⏳ later |
+
+### Checking
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Electrical rule check | ✓ | partly: design check; a full one ? | ⏳ v0.0.7 |
+| Design rule check | ✓ | ✓ | ⏳ v0.0.8 |
+| Ready rule limits per manufacturer | ? | ? | ⏳ v0.0.8 |
+| Own design rules | ✓ rule language and graphical editor | ✓ per net | ⏳ later |
+| Viewer for the manufacturing files | ✓ Gerber and drill | ? | ⏳ v0.0.9 preview |
+
+### 3D
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| 3D view of the board | ✓ | ✓ | ⏳ v0.0.8 |
+| STEP export of the board | ✓ | ✓ Standard — | ⏳ v0.0.11 |
+| Other 3D formats | ✓ VRML, GLB, STL and others | ✓ OBJ | ⏳ later |
+| Enclosure drawn from the board | ? | ✓ with STL, STEP and OBJ export; Standard — | ⏳ later |
+
+### Manufacturing
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Gerber and drill files | ✓ Gerber X2; Excellon or X2 drill | ✓ | ⏳ v0.0.9 |
+| Placement (pick-and-place) file | ✓ | ✓ CSV | ⏳ v0.0.9 |
+| Parts list (BOM) | ✓ | ✓ CSV, XLSX | ⏳ v0.0.3 |
+| Export presets per manufacturer | ? | ? | ⏳ v0.0.9 |
+| IPC-2581 and ODB++ | ✓ both | partly: ODB++; IPC-2581 ?; Standard — | ⏳ v0.0.11 |
+| PDF, SVG or DXF drawings of the board | ✓ | partly: PDF and DXF; SVG in Standard only | ⏳ later |
+| Order sent to a manufacturer from the editor | — community plugins only | ✓ one step to JLCPCB | ✗ the program sends nothing; you upload the files |
+| Assembly and prototype builds | — | ✓ JLCPCB assembly; 2 free prototypes a month | — none: a manufacturer's service |
+
+### Simulation
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Runs compiled microcontroller firmware by itself | — only through a third-party add-on (PCBSim: ESP32; STM32 in progress) | — a third-party extension claims it, not verified | partly: Arduino Uno, command line |
+| Buttons and displays live during a run | ? | partly: entry-level real-time engine (SimulIDE) | ⏳ v0.0.0 |
+| SPICE circuit simulation with waveforms | ✓ ngspice | ✓ NGSpice | ⏳ v0.0.2 |
+| AC, noise, S-parameter and other analyses | ✓ | partly: AC and others; full list ? | ⏳ later |
+| Your own SPICE and IBIS models | ✓ both | partly: SPICE; IBIS — | ⏳ later |
+
+### Import and export
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Documented, open project format | ✓ versioned text | ✓ public reference with JSON Schema | ⏳ v0.0.0 |
+| Import KiCad projects | ✓ its own format | ✓ below version 10 | ⏳ v0.0.10 |
+| Import Eagle projects | ✓ 6 and later | ✓ 6 and later | ⏳ v0.0.10 |
+| Import a person's own EasyEDA project | ✓ Standard and Pro files | ✓ its own format | ⏳ v0.0.10 |
+| Import Altium | ✓ | ✓ ASCII only | ⏳ later |
+| Import PADS, Allegro, CADSTAR, OrCAD, LTspice | ✓ OrCAD from 11 | partly: PADS, Allegro, OrCAD; others ? | ⏳ later |
+| Export a KiCad project | ✓ its own format | — | ⏳ v0.0.9 |
+| Export to Altium or PADS | ? | ✓ fidelity not guaranteed | ⏳ later |
+| Export netlist and SPICE netlist | ✓ | partly: board netlist; SPICE ? | ⏳ v0.0.7 |
+| Export schematic PDF | ? | ✓ | ⏳ v0.0.3 |
+
+### Automation
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Command line for checks and exports | ✓ kicad-cli | ✓ claimed by the vendor; extent ? | ⏳ later |
+| Scripting and installable extensions | ✓ IPC API, content manager | ✓ JavaScript, marketplace | ⏳ later |
+
+### Working together, platforms and price
+
+| Capability | KiCad | EasyEDA | EON Prova |
+|---|---|---|---|
+| Git built into the program | ✓ | ? | ⏳ later |
+| Visual compare and merge of designs | — in 10; 11: added | ? | ⏳ later |
+| Version history | ✓ through Git | ✓ | ⏳ later, self-hosted first (madde 30) |
+| Teams and editing together | ? | partly: teams and permissions; not the same document at once | ⏳ later, self-hosted first (madde 30) |
+| Works offline without an account | ? | partly: fewer parts, no collaboration | ⏳ v0.0.0 |
+| Runs in a web browser | — no web version found | ✓ | ⏳ later |
+| Windows desktop program | ✓ | ✓ | ⏳ v0.0.0 |
+| Linux and macOS desktop programs | ✓ | ✓ | ⏳ later |
+| Turkish interface | partly: about 55–59 % in older figures | — none seen | ✓ in the first window |
+| Free, commercial use included | ✓ | ✓ free plan | ⏳ v0.0.0 |
+| Paid plans | — | ✓ US$19.9 a month, paid yearly | — none |
+| Open source | ✓ GPL | partly: simulation engine source published | ⏳ v0.0.0 |
+
+## Beyond Tinkercad and Wokwi
+
+What the plan promises on top of the bar of madde 51a.
 
 | Capability | EON Prova |
 |---|---|
@@ -621,3 +767,20 @@ What the plan promises on top of the bar.
   pricing, classroom, platform, licence and terms pages), `https://wokwi.com/api/chips/wokwi-api.h`,
   `https://wokwi.github.io/wokwi-boards/boards.json`
 - Repositories: `wokwi/wokwi-cli` (commit `ef93c18`), `wokwi/wokwi-boards`, `wokwi/wokwi-elements`
+- KiCad, read 26 December 2026: `https://docs.kicad.org/10.0/en/` (`eeschema`, `pcbnew`,
+  `kicad`, `introduction`, `cli`, `pcb_calculator`, `gerbview`), `https://www.kicad.org/`
+  (release posts for 10.0.0, 10.0.9 and 11.0.0 RC1, the 2026 fund drive, library licence and
+  download, system requirements), `https://dev-docs.kicad.org/en/` (file formats, import
+  formats, IPC API), `https://forum.kicad.info/t/post-v10-new-features-and-development-news/66611`,
+  `https://forum.kicad.info/t/pcbsim-simulate-your-kicad-board-with-real-firmware-before-ordering-it/72663`,
+  `https://gitlab.com/kicad/code/kicad` (open issues, `LICENSE.README`),
+  `https://hosted.weblate.org/projects/kicad/`
+- EasyEDA, read 26 December 2026 without an account and without opening either editor. **The
+  pages were read through a summarising tool**, so check the page before quoting one:
+  `https://prodocs.easyeda.com/en/` (introduction, Standard and Pro comparison, schematic, PCB,
+  library, client, collaboration, simulation, import and export, format, API),
+  `https://docs.easyeda.com/en/` (Standard), `https://easyeda.com/pricing`,
+  `https://easyeda.com/page/download`, `https://easyeda.com/page/legal`,
+  `https://github.com/easyeda/easyeda-format-skill`,
+  `https://github.com/Litz-Sim/litz-easyeda` (third party), `https://jlcpcb.com/help/`,
+  `https://lcsc.com/blog/smarter-pcb-design-easyeda/`
