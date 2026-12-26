@@ -12,7 +12,8 @@ SPDX-FileCopyrightText: 2026 EON contributors
 
 A place where a board, its program and the circuit around it behave as they would on the
 bench, before anything is bought or built. First good enough to be used instead of
-Tinkercad Circuits (its electronics, not its 3D design) and Wokwi. Then the same engine
+Tinkercad Circuits (its electronics, not its 3D design) and Wokwi. Then good enough to take
+the same circuit to a board that can be ordered, as KiCad and EasyEDA do. Then the same engine
 grows to the machine the board controls: a conveyor, a robot, a PLC line.
 
 "Real" has a meaning here:
@@ -121,7 +122,59 @@ the table in [parity.md](parity.md) moves with it.
 A local `arduino-cli`, a ready `.hex`/`.elf`/`.uf2` file, or the person's own compiler. All
 three are separate programs or files; none is linked into Prova.
 
+## Then: from the circuit to a board of one's own
+
+Owner's order of 26 December 2026 (plan madde 51o): once nothing Tinkercad Circuits or Wokwi
+offers is missing, EON Prova takes on what KiCad and EasyEDA offer, and only after that the
+machines. Designing a circuit and running it is finished first.
+
+**What sets it apart:** neither KiCad nor EasyEDA runs the compiled program of the
+microcontroller on its own. Here the breadboard, the schematic and the board are three views
+of one circuit, and the firmware runs in all of them. A wire that is changed in one view is
+changed in all.
+
+| Version | Aim | Finished when |
+|---|---|---|
+| `v0.0.7` Schematic | an editable schematic beside the breadboard, both from the same connections; one part model that joins symbol, pins, footprint, body and order number; symbols and footprints for every part the simulator has; numbering, electrical rule check; PDF, netlist and SPICE export | a breadboard project opens as a schematic, is changed there, and still runs with the same result |
+| `v0.0.8` Board | outline, holes, placing, unrouted connections shown; routing by hand on two layers with vias and a live clearance check; copper areas; design rule check with limits per manufacturer; silkscreen; 3D view of the board | ten small boards pass our check, and `kicad-cli`'s check finds nothing that ours missed |
+| `v0.0.9` Manufacturing | Gerber X2, Excellon drill, parts list and placement files; a preview of the files as written; presets per manufacturer; KiCad project export; a field for supplier part numbers | two independent viewers read the files alike, and one real board was ordered, assembled and does what the simulation said |
+| `v0.0.10` Working faster | routing by an outside autorouter; symbol and footprint editors; import of KiCad and Eagle projects and of a person's own EasyEDA project; several sheets, buses; panels | someone brings an existing project and finishes it here |
+| `v0.0.11` Demanding boards | four and more layers, differential pairs, length matching, routing that pushes other tracks aside, STEP export, IPC-2581 and ODB++, variants | a four-layer board with USB passes the checks and is made |
+
+Sizes, judged and not measured: the schematic, routing by hand and the import of foreign
+projects are large; pushing tracks aside is the largest single piece, and no permissively
+licensed implementation was found. The research is summarised in [parity.md](parity.md).
+
+### What must be right from the start
+
+These cost little now and much later, so they come before the file format is frozen:
+
+- **One part, three pictures.** A part's identity and its pins belong to the part, never to a
+  drawing. The format already keeps connections apart from positions.
+- **Room for a body.** A part can name its footprint and its supplier numbers, and a project
+  can hold a place on the schematic and on the board beside the one on the bench.
+- **Pins are named as on the real part**, so that a pin of the breadboard is a pad of the board.
+- Lengths on the board are whole numbers of nanometres: rounding must never move copper.
+
+### Rules for this part
+
+- **Files for a factory are checked by someone else's program** before we call them right. A
+  mistake here costs a person money.
+- **Libraries.** KiCad's libraries are CC-BY-SA 4.0 with an exception for designs made with
+  them. If they are used, they stay a pack of their own under their own licence, with the
+  source named; whether that is enough is a question for the review of madde 13. EasyEDA's and
+  LCSC's library content is not bundled, converted or collected: their terms restrict it.
+- **An autorouter is a separate program** that the person installs. Freerouting is GPL and
+  reports usage by default; EON Prova starts it only with that switched off (madde 36).
+- **Nothing is sent to a manufacturer by the program.** It writes the files and can open the
+  manufacturer's page; the person uploads.
+- Components to try first: `i_overlay` (polygons), `gerber-types` (Gerber), three.js (3D),
+  `truck` (STEP). Each licence is checked again when it is added. Open CASCADE (LGPL) only if
+  `truck` cannot do it, as a decision of its own.
+
 ## Later: from boards to machines
+
+Starts after the board design above.
 
 Each step starts with one working example and is finished when that example is measured,
 not when it looks right.
@@ -138,7 +191,7 @@ not when it looks right.
 | Industrial communication | MQTT, OPC UA, EtherNet/IP, then PROFINET and EtherCAT as behaviour; delay and loss | an outside client reads data and a dropped connection is handled |
 | Process and safety | tanks, valves, pumps, heaters; distributed control; safety PLC behaviour | the process goes to its defined state when a controller fails |
 | MES and ERP | work orders, counters, downtime reasons, OEE; an interface to a real ERP, not an ERP | an order becomes a work order and the count comes back |
-| Platform | custom parts and boards, KiCad and STEP import, FMI, the engine in the browser | someone outside adds a part from the documentation alone |
+| Platform | custom parts and boards, STEP import for machine parts, FMI, the engine in the browser | someone outside adds a part from the documentation alone |
 
 The decision point is the measured conveyor: if the error is not small enough to be useful,
 or nobody uses it, the order after it is reconsidered.
@@ -181,4 +234,5 @@ as a user would; nothing is copied from it.
 | Nobody uses it | no one comes back after `v0.0.0` | a few people try every version |
 | Physics that only looks right | a model with no equation or no test | the documentation rule above |
 | A licence problem | a component with no recorded reason | `cargo deny`, `NOTICE`, this table |
+| Board files that a factory reads differently | two viewers disagree | the check by outside programs above; no "ready to order" before a real board was made |
 | A weak foundation | the same area fixed twice | stop, find the cause, change the design |

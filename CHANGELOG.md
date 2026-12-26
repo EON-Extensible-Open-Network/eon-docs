@@ -2,6 +2,13 @@
 
 ## [Unreleased]
 
+### Plan v0.20 — 26 December 2026
+
+- **madde 51o: EON Prova designs boards before it simulates machines.** After parity with
+  Tinkercad Circuits and Wokwi come the schematic, the circuit board and the files for a
+  manufacturer, as KiCad and EasyEDA offer them (`prova/roadmap.md`, `v0.0.7` to `v0.0.11`).
+  It costs: the machine simulation starts five versions later.
+
 ### Plan v0.19 — 25 December 2026
 
 One new item, madde 51. This branch is stacked on v0.18.
