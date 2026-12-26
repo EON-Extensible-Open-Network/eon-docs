@@ -91,7 +91,7 @@ simplification made for now is written down as one.
 | 1. Record and design | madde 51, the parity table, the four repositories, the engine's design, the file format draft | reviewed |
 | 2. Engine foundation | Time, pins and nets, the AVR core, a command line | Blink and the serial port run on an Uno from the command line; the ported tests pass; the core agrees with `avr8js` step by step; two runs give identical bytes |
 | 3. Window design | Mock-ups of the interface | the owner has approved them; no interface code is written before that |
-| 4. `v0.0.0` | The Uno, breadboard and wiring with wires that can be bent and pinned down, the basic parts, voltages and currents in circuits of resistors and LEDs, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
+| 4. `v0.0.0` | The Uno, breadboard and wiring with wires that can be bent and pinned down, the basic parts, voltages and currents in circuits of resistors and LEDs, a panel that always shows who gives and who takes how much current and in what rhythm, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
 
 `v0.0.0` is done when:
 

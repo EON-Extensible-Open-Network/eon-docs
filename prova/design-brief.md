@@ -31,6 +31,30 @@ These replace what the rest of this page says about the same thing.
   fixes it there, like a drawing pin. A right click on a finished wire adds such a point, which
   can be dragged and removed.
 
+## The current panel, owner's order of 27 December 2026
+
+The voltage staircase and its button ("Where do the 5 V go?") are removed. In their place stands
+one panel that is always there while the circuit runs, without asking: **who gives, who takes,
+how much, and in what rhythm.**
+
+- It is the first tab of the lower panel and open by default; the time line and the serial
+  monitor are its neighbours. It shares their time axis.
+- One row for each object that current goes through: supply and board pins that give, pins that
+  take, resistors, LEDs, and every later part. Each row has the name; gives or takes; current
+  now; average; lowest and highest; voltage across it; power (given, or absorbed, and for an LED
+  or a resistor turned into heat and light); the rhythm (period, frequency, share of the time it
+  is on, or "steady"); and a small curve of its current over time.
+- The head adds up: given in total, taken in total. The two must agree; the numbers come from the
+  solver and are not made to agree.
+- Selecting a row selects the object on the bench, and the other way round. A warning marks its
+  row. Rows keep their order and place while values change.
+- Averages, extremes, energy and periods are counted by the engine side in simulated time, at
+  every change, never from the pictures drawn: a fast PWM pin must come out right.
+- A value the simulation does not know is said to be unknown. The Uno's own consumption (its
+  chip, USB part and power light) is not modelled yet: the panel says so and leaves it out of the
+  sum; it never shows an invented number.
+- The reading on a selected wire and the properties panel stay as they are.
+
 ## What the window is for
 
 Someone has a board, a few parts and a program, and wants to know: **does it work, and if
