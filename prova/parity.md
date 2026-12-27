@@ -11,7 +11,7 @@ Prova cannot.** Tinkercad's 3D design is outside it. A second bar, KiCad and Eas
 request as the work. It records facts only: no rival artwork, code or text is copied.
 
 **Tinkercad and Wokwi checked 25 December 2026; KiCad and EasyEDA checked 26 December 2026.
-EON Prova column as of 26 December 2026.**
+EON Prova column as of 27 December 2026.**
 
 - **Tinkercad Circuits:** public pages only, without signing in: the help center, the official
   blog and the public read-only viewer of published circuits. **The editable editor was not
@@ -25,7 +25,7 @@ Rivals: ✓ yes · partly (with the limit) · — no · **?** unconfirmed (not s
 it is not a "no"). "? (third party says …)" rests only on a page that is neither Autodesk's
 nor Wokwi's.
 
-EON Prova: ✓ on a main branch and tested (engine, core or command line; nothing is published, and most of it has no window
+EON Prova: ✓ on a main branch and tested (in the window unless the row says otherwise; nothing but the engine is published
 yet) · partly (with the limit) · in progress · ⏳ is planned, with the version it is aimed at, not
 promised by date; "later" has no version yet, and where Tinkercad or Wokwi has the capability
 it must get one before the bar of madde 51a is met · ✗ will not be done, with the reason · — none: deliberately absent
@@ -38,14 +38,14 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | GPIO, external and pin-change interrupts | ✓ I/O; ? interrupts | ✓ | ✓ known differences from the chip (design §4.3) |
 | Hardware timers | ? | ✓ Timer0/1/2; clock attribute | ✓ known differences from the chip |
 | PWM | ✓ | ✓ pins 3, 5, 6, 9, 10, 11 | ✓ fast PWM at 0 and 255 written to registers differs |
-| ADC (analog read) | ✓ | ✓ | ⏳ v0.0.0 |
+| ADC (analog read) | ✓ | ✓ | ⏳ v0.0.1 |
 | UART (hardware serial) | ✓ | ✓ | ✓ |
-| SoftwareSerial | partly: offered, not tested | ? (noted for ATtiny85) | ⏳ v0.0.0 |
-| I2C | ✓ | partly: master only | ⏳ v0.0.0 |
-| SPI | partly: no peripheral confirmed | partly: master only | ⏳ v0.0.0 |
+| SoftwareSerial | partly: offered, not tested | ? (noted for ATtiny85) | ⏳ v0.0.1 |
+| I2C | ✓ | partly: master only | ⏳ v0.0.1 |
+| SPI | partly: no peripheral confirmed | partly: master only | ⏳ v0.0.1 |
 | EEPROM | partly: persistence untested | ✓ 1 KB | partly: not kept between runs; known differences |
 | Watchdog | ? | ✓ | partly: known differences from the chip |
-| Sleep modes | ? | ? | ⏳ v0.0.0 |
+| Sleep modes | ? | ? | ⏳ v0.0.1 |
 | Analog comparator | ? | — | ⏳ later |
 | USB device (HID and the like) | ? | ? | ⏳ later |
 | Arduino Mega 2560 | ? | ✓ ATmega2560, 256 KB flash | ⏳ v0.0.1 |
@@ -139,9 +139,9 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | USB A plug (supply lead) | ✓ | ? | ⏳ v0.0.2 |
 | LM7805 5 V regulator | ✓ | — | ⏳ v0.0.2 |
 | LD1117V33 3.3 V regulator | ✓ | — | ⏳ v0.0.2 |
-| Resistor | ✓ free value; bands redraw | partly: pull-up/down only | ✓ fixed value |
-| Potentiometer | ✓ value; turned while running | partly: value 0–1023 | ⏳ v0.0.0 |
-| Slide potentiometer | ? | partly: travel 15–100 mm | ⏳ v0.0.0 |
+| Resistor | ✓ free value; bands redraw | partly: pull-up/down only | ✓ free value; bands redraw |
+| Potentiometer | ✓ value; turned while running | partly: value 0–1023 | ⏳ v0.0.1 |
+| Slide potentiometer | ? | partly: travel 15–100 mm | ⏳ v0.0.1 |
 | Ceramic capacitor | ✓ value | — | ⏳ v0.0.2 |
 | Electrolytic capacitor | ✓ value and voltage rating | — | ⏳ v0.0.2 |
 | Inductor | ✓ units unconfirmed | — | ⏳ v0.0.2 |
@@ -150,23 +150,23 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | Zener diode | ✓ breakdown setting unconfirmed | — | ⏳ v0.0.2 |
 | Fuse | ? | — | ⏳ v0.0.2 |
 | Bare thermistor | ? | — | ⏳ v0.0.1 |
-| VCC symbol | ? | ✓ voltage attribute effect unconfirmed | ⏳ v0.0.0 |
-| GND symbol | ? | ✓ | ⏳ v0.0.0 |
+| VCC symbol | ? | ✓ voltage attribute effect unconfirmed | ⏳ v0.0.1 |
+| GND symbol | ? | ✓ | ⏳ v0.0.1 |
 | Board supply pins (5V, 3V3, VIN) | ✓ power headers | ✓ no current or drop model | partly: voltage and current, no supply limit |
 
 ## Components — output
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| LED | ✓ 6 colours; 20 mA maximum | ✓ colour, label, brightness averaging | partly: colours, current; no brightness view in a window |
-| RGB LED | ✓ (third party says common cathode) | ✓ common anode or cathode | ⏳ v0.0.0 |
+| LED | ✓ 6 colours; 20 mA maximum | ✓ colour, label, brightness averaging | ✓ colours, current, average brightness |
+| RGB LED | ✓ (third party says common cathode) | ✓ common anode or cathode | ⏳ v0.0.1 |
 | LED bar graph (10) | ? | ✓ | ⏳ v0.0.1 |
 | Light bulb (automotive) | ✓ | ? | ⏳ v0.0.2 |
-| NeoPixel single | ✓ | ✓ chainable | ⏳ v0.0.0 |
-| NeoPixel strip | ✓ lengths 4–20 | ✓ pixel count attribute | ⏳ v0.0.0 |
+| NeoPixel single | ✓ | ✓ chainable | ⏳ v0.0.1 |
+| NeoPixel strip | ✓ lengths 4–20 | ✓ pixel count attribute | ⏳ v0.0.1 |
 | NeoPixel Jewel | ✓ | ? | ⏳ v0.0.1 |
-| NeoPixel Ring 12 | ✓ | ✓ pixel count attribute | ⏳ v0.0.0 |
-| NeoPixel Ring 24 | ✓ | ✓ pixel count attribute | ⏳ v0.0.0 |
+| NeoPixel Ring 12 | ✓ | ✓ pixel count attribute | ⏳ v0.0.1 |
+| NeoPixel Ring 24 | ✓ | ✓ pixel count attribute | ⏳ v0.0.1 |
 | NeoPixel matrix | ? | ✓ rows, columns, serpentine | ⏳ v0.0.1 |
 | NeoPixel canvas / legacy matrix | ? | ? undocumented | ⏳ v0.0.1 |
 | neopixel-serial LED type | ? | ? undocumented | ⏳ v0.0.1 |
@@ -174,14 +174,14 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | APA102 matrix | ? | ? undocumented | ⏳ v0.0.1 |
 | HUB75 matrix | ? | ? undocumented | ⏳ v0.0.1 |
 | MAX7219 8×8 matrix | ? | ✓ chainable | ⏳ v0.0.1 |
-| 7-segment display, 1 digit | ✓ anode type shown | ✓ anode or cathode | ⏳ v0.0.0 |
-| 7-segment display, 2–4 digits | ? | ✓ with colon | ⏳ v0.0.0 |
+| 7-segment display, 1 digit | ✓ anode type shown | ✓ anode or cathode | ⏳ v0.0.1 |
+| 7-segment display, 2–4 digits | ? | ✓ with colon | ⏳ v0.0.1 |
 | 4-digit 7-segment clock display (I2C) | ✓ | ? | ⏳ v0.0.1 |
 | TM1637 4-digit display | ? | ✓ | ⏳ v0.0.1 |
-| LCD 16×2, parallel | ✓ | ✓ 4/8-bit; no contrast pin | ⏳ v0.0.0 |
-| LCD 16×2, I2C | ✓ PCF8574 or MCP23008 | ✓ PCF8574T, 0x27 | ⏳ v0.0.0 |
-| LCD 20×4, parallel and I2C | ? | ✓ | ⏳ v0.0.0 |
-| SSD1306 OLED 128×64 | ? | ✓ I2C only | ⏳ v0.0.0 |
+| LCD 16×2, parallel | ✓ | ✓ 4/8-bit; no contrast pin | ⏳ v0.0.1 |
+| LCD 16×2, I2C | ✓ PCF8574 or MCP23008 | ✓ PCF8574T, 0x27 | ⏳ v0.0.1 |
+| LCD 20×4, parallel and I2C | ? | ✓ | ⏳ v0.0.1 |
+| SSD1306 OLED 128×64 | ? | ✓ I2C only | ⏳ v0.0.1 |
 | SSD1306, legacy part | ? | ✓ deprecated, I2C only | ⏳ v0.0.1 |
 | SH1107 OLED 128×128 | ? | partly: no SPI | ⏳ v0.0.1 |
 | ILI9341 TFT 240×320 | ? | partly: no reset or backlight pin | ⏳ v0.0.1 |
@@ -192,8 +192,8 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | ST7789 1.54 in | ? | ✓ community chip | ⏳ v0.0.1 |
 | ILI9881C 8 in MIPI DSI | ? | ? no docs | ⏳ v0.0.1 |
 | PAL TV (black and white) | ? | partly: not in Add menu | ⏳ v0.0.1 |
-| Piezo buzzer | ✓ output only | ✓ smooth/accurate, volume | ⏳ v0.0.0 |
-| Micro servo (positional) | ✓ | ✓ 0–180°; no torque or current | ⏳ v0.0.0 |
+| Piezo buzzer | ✓ output only | ✓ smooth/accurate, volume | ⏳ v0.0.1 |
+| Micro servo (positional) | ✓ | ✓ 0–180°; no torque or current | ⏳ v0.0.1 |
 | Continuous rotation servo | ? | ? | ⏳ v0.0.1 |
 | DC motor | ✓ RPM readout | — | ⏳ v0.0.2 |
 | DC motor with encoder | ✓ channels unconfirmed | — | ⏳ v0.0.2 |
@@ -210,9 +210,9 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Pushbutton 12 mm | ✓ | ✓ key binding, latch | ⏳ v0.0.0 |
-| Pushbutton 6 mm | ? | ✓ | ⏳ v0.0.0 |
-| Slide switch | ✓ | ✓ SPDT | ⏳ v0.0.0 |
+| Pushbutton 12 mm | ✓ | ✓ key binding, latch | ✓ no bounce, no key binding |
+| Pushbutton 6 mm | ? | ✓ | ✓ no bounce, no key binding |
+| Slide switch | ✓ | ✓ SPDT | ⏳ v0.0.1 |
 | DIP switch DPST | ✓ | ? | ⏳ v0.0.1 |
 | DIP switch SPST ×4 | ✓ | ? | ⏳ v0.0.1 |
 | DIP switch SPST ×6 | ✓ | ? | ⏳ v0.0.1 |
@@ -227,10 +227,10 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | NTC thermistor module | ? | ✓ temperature, beta | ⏳ v0.0.1 |
 | LM35 temperature | ? | ? community chip, not in menu | ⏳ v0.0.1 |
 | DS18B20 (1-Wire) | ? | ✓ beta; several per bus | ⏳ v0.0.1 |
-| DHT22 temperature and humidity | ? | ✓ live sliders | ⏳ v0.0.0 |
+| DHT22 temperature and humidity | ? | ✓ live sliders | ⏳ v0.0.1 |
 | BMP180 pressure | ? | ✓ | ⏳ v0.0.1 |
 | Ultrasonic, 3-pin (PING type) | ✓ draggable target | ? | ⏳ v0.0.1 |
-| Ultrasonic HC-SR04 | ✓ draggable target | ✓ 2–400 cm | ⏳ v0.0.0 |
+| Ultrasonic HC-SR04 | ✓ draggable target | ✓ 2–400 cm | ⏳ v0.0.1 |
 | PIR motion | ✓ drag an object | ✓ delay, inhibit, retrigger | ⏳ v0.0.1 |
 | Gas sensor | ✓ drag a cloud | ✓ MQ2, ppm | ⏳ v0.0.1 |
 | Photoresistor | ✓ brightness slider | ✓ module only; lux | ⏳ v0.0.1 |
@@ -256,10 +256,10 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Breadboard, full size | ✓ | ✓ 63 rows | ✓ engine; not drawn |
-| Breadboard, small / half | ✓ 30 columns | ✓ counts unconfirmed | ✓ engine; drawn for Blink |
-| Breadboard, mini | ✓ no power rails seen | ✓ counts unconfirmed | ✓ engine; not drawn |
-| Wire junction | ? | ✓ beta | ⏳ v0.0.0 |
+| Breadboard, full size | ✓ | ✓ 63 rows | ✓ |
+| Breadboard, small / half | ✓ 30 columns | ✓ counts unconfirmed | ✓ |
+| Breadboard, mini | ✓ no power rails seen | ✓ counts unconfirmed | ✓ |
+| Wire junction | ? | ✓ beta | ⏳ v0.0.1 |
 | 8-pin header | ✓ | — | ⏳ later |
 | Terminal blocks and other connectors | ? | — | ⏳ later |
 | 741 op-amp | ✓ | — community chips only | ⏳ v0.0.2 |
@@ -323,7 +323,7 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Multimeter: volts and amperes | ✓ several per circuit | — | in progress: readings in the engine, asking in the window |
+| Multimeter: volts and amperes | ✓ several per circuit | — | ✓ the current panel for every pin, resistor and LED, and any wire asked |
 | Multimeter: resistance | ✓ | — | ⏳ v0.0.2 |
 | Multimeter: diode, continuity, capacitance, AC | ? | — | ⏳ later |
 | Oscilloscope | ✓ 1 channel; 10 µs–0.25 s/div | — community chips only | ⏳ v0.0.2 |
@@ -342,26 +342,26 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 |---|---|---|---|
 | Runs real compiled firmware | ? | ✓ instruction by instruction | ✓ AVR, `.hex` and `.elf` |
 | Analog solution: voltages and currents | ✓ accuracy unconfirmed | partly: basic only, no solver | partly: static circuits of resistors and LEDs |
-| ADC reference follows the board | ? | partly: 5 V whatever the board | ⏳ v0.0.0 |
+| ADC reference follows the board | ? | partly: 5 V whatever the board | ⏳ v0.0.1 |
 | Current, power and voltage drop | ✓ shown by meters and supply | — | partly: current and voltage, resistors and LEDs |
 | LED over-current warning | ✓ measured current against 20 mA | — | ✓ above 20 mA |
 | Damage or overload on other parts | ? | — | ⏳ v0.0.2 |
 | Limits of every part changeable by the person, with defaults | ? | — | ⏳ v0.0.1 |
 | Damage to boards, pins, wires and breadboards | ? | — | ⏳ v0.0.2 |
-| Battery or supply short circuit | ? | — | ⏳ v0.0.0 |
+| Battery or supply short circuit | ? | — | partly: two supply pins of the Uno joined; batteries ⏳ v0.0.2 |
 | Reverse polarity warning | ✓ | — | partly: an LED more than 4 V in reverse |
 | Too little voltage or current warning | ✓ | — | ⏳ v0.0.2 |
 | Unconnected part warning | ✓ | ✓ diagram linter | ⏳ v0.0.3 |
-| Switch bounce | ? | ✓ can be turned off | ⏳ v0.0.0 |
+| Switch bounce | ? | ✓ can be turned off | ⏳ v0.0.1 |
 | Electrical noise, floating-pin randomness | ? | ? | ⏳ later |
 | Component tolerance, temperature drift | ? | ? | ⏳ later |
-| Speed indication and simulated time | ? | ✓ time and % of real time | in progress |
+| Speed indication and simulated time | ? | ✓ time and % of real time | ✓ |
 | Simulation speed control | ? | ? | ⏳ later |
-| Run, restart, stop, pause | ✓ start and stop; debugger pause | ✓ | in progress |
-| Interactive controls while running | ✓ | ✓ popups, keyboard, touch | ⏳ v0.0.0 |
+| Run, restart, stop, pause | ✓ start and stop; debugger pause | ✓ | ✓ |
+| Interactive controls while running | ✓ | ✓ popups, keyboard, touch | ✓ push button: pointer, Space, kept pressed |
 | Editing the circuit while running | — | ? | ⏳ later |
 | Simulation without a microcontroller | ✓ | ? | ⏳ v0.0.2 |
-| EEPROM or flash kept between runs | partly: untested | ? SD write-back only | ⏳ v0.0.0 |
+| EEPROM or flash kept between runs | partly: untested | ? SD write-back only | ⏳ v0.0.1 |
 | Deterministic simulated time | ? | ✓ | ✓ |
 | Instruction-rate cap (CPU speed) | ? | partly: near 8 MHz on ESP32 | ⏳ v0.0.5 |
 | Stated accuracy limit | ✓ called an approximation | ✓ basic analog support | partly: a model card per part |
@@ -370,38 +370,38 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Pictorial breadboard view | ✓ | ✓ | partly: draws the built-in Blink example |
+| Pictorial breadboard view | ✓ | ✓ | ✓ |
 | Schematic view | ✓ generated; editing not seen | — | ⏳ v0.0.2 |
 | Component list view | ✓ designator, quantity, settings | ? | ⏳ v0.0.3 |
-| Parts panel with categories | ✓ Basic or All | ✓ 9 categories; no MCU boards | ⏳ v0.0.0 |
-| Component search | ✓ | partly | ⏳ v0.0.0 |
-| Edit part properties in a panel | ✓ rename, hide label | partly: many only in diagram.json | ⏳ v0.0.0 |
+| Parts panel with categories | ✓ Basic or All | ✓ 9 categories; no MCU boards | ✓ with pictures |
+| Component search | ✓ | partly | ✓ Turkish or English, and by value |
+| Edit part properties in a panel | ✓ rename, hide label | partly: many only in diagram.json | ✓ name, colour, ohms |
 | Hide a part | ? | ✓ | ⏳ later |
-| Wiring by clicking or dragging | ✓ drag | ✓ click pin to pin | ⏳ v0.0.0 |
-| Wire bending and nodes | ✓ | ✓ orthogonal only | ⏳ v0.0.0 |
-| Wire colours | ✓ keys 0–9 | ✓ automatic and keys | ⏳ v0.0.0 |
-| Wire types (jumper, alligator clip) | ✓ | ? | ⏳ v0.0.0 |
+| Wiring by clicking or dragging | ✓ drag | ✓ click pin to pin | ✓ both, and with the keyboard |
+| Wire bending and nodes | ✓ | ✓ orthogonal only | ✓ any angle |
+| Wire colours | ✓ keys 0–9 | ✓ automatic and keys | ✓ chosen in the panel; no keys |
+| Wire types (jumper, alligator clip) | ✓ | ? | ⏳ v0.0.1 |
 | Hidden wires | ? | ✓ | ⏳ later |
-| Delete parts and wires | ✓ | ✓ | ⏳ v0.0.0 |
-| Snapping to grid and breadboard | ? | ✓ 2.54 / 1.27 mm, rulers | ⏳ v0.0.0 |
-| Rotation | ✓ 30° steps | ✓ 90° or any angle | ⏳ v0.0.0 |
+| Delete parts and wires | ✓ | ✓ | ✓ |
+| Snapping to grid and breadboard | ? | ✓ 2.54 / 1.27 mm, rulers | ✓ 2.54 mm for boards, holes for parts |
+| Rotation | ✓ 30° steps | ✓ 90° or any angle | ✓ 90° steps |
 | Mirror / flip | ? | ? | ⏳ later |
-| Move with arrow keys | ? | ✓ | ⏳ v0.0.0 |
-| Undo / redo | ? | ✓ | ⏳ v0.0.0 (editing model only, not in the window) |
-| Duplicate | ✓ | ✓ | ⏳ v0.0.0 |
-| Copy and paste between projects | ? | ✓ with internal wires | ⏳ v0.0.0 |
-| Multi-select | ✓ Shift | ✓ Shift+click | ⏳ v0.0.0 |
-| Box selection | ? | ? | ⏳ v0.0.0 |
-| Zoom, pan, zoom to fit | ✓ | ✓ | ⏳ v0.0.0 |
+| Move with arrow keys | ? | ✓ | ✓ |
+| Undo / redo | ? | ✓ | ✓ |
+| Duplicate | ✓ | ✓ | ⏳ v0.0.1 |
+| Copy and paste between projects | ? | ✓ with internal wires | ⏳ v0.0.1 |
+| Multi-select | ✓ Shift | ✓ Shift+click | ⏳ v0.0.1 |
+| Box selection | ? | ? | ⏳ v0.0.1 |
+| Zoom, pan, zoom to fit | ✓ | ✓ | ✓ |
 | Full screen; part help from the canvas | ? | ✓ | ⏳ later |
-| Notes and text annotations | ✓ notes, show/hide | ✓ text part | ⏳ v0.0.0 |
-| Pin names on hover | ? | ✓ | ⏳ v0.0.0 |
-| Edit the diagram as text | ? | ✓ | ⏳ v0.0.0 |
-| Keyboard shortcuts | ✓ | ✓ | ⏳ v0.0.0 |
-| Rename the design in place | ✓ | ✓ rename | ⏳ v0.0.0 |
+| Notes and text annotations | ✓ notes, show/hide | ✓ text part | partly: kept from an import; writing one ⏳ v0.0.1 |
+| Pin names on hover | ? | ✓ | ✓ |
+| Edit the diagram as text | ? | ✓ | ⏳ v0.0.1 |
+| Keyboard shortcuts | ✓ | ✓ | ✓ |
+| Rename the design in place | ✓ | ✓ rename | partly: by "save as" only; in place ⏳ v0.0.1 |
 | Starters: circuits without a board | ✓ | ? | ⏳ v0.0.2 |
-| Starters: Arduino Uno family | ✓ with code | ✓ templates | ⏳ v0.0.0 |
-| Starters: I2C | ✓ LCD, clock display | ? | ⏳ v0.0.0 |
+| Starters: Arduino Uno family | ✓ with code | ✓ templates | ✓ thirteen Uno examples; Nano and Mega ⏳ v0.0.1 |
+| Starters: I2C | ✓ LCD, clock display | ? | ⏳ v0.0.1 |
 | Starters: micro:bit | ✓ with code | ? | ⏳ v0.0.4 |
 | Starters: Pico | ? | ✓ | ⏳ v0.0.4 |
 | Starters: ESP32 | ? | ✓ | ⏳ v0.0.5 |
@@ -425,14 +425,14 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | micro:bit blocks and Python side by side | ✓ | ? | ⏳ v0.0.4 |
 | Text back to blocks | — micro:bit; ? Arduino | — | ⏳ later |
 | JavaScript editor | ? | ? | ⏳ later |
-| Text editor (Arduino C++) | ✓ one sketch per board | ✓ Monaco | ⏳ v0.0.0 |
+| Text editor (Arduino C++) | ✓ one sketch per board | ✓ Monaco | ✓ |
 | Board selector for code | ✓ per board | ? | ⏳ v0.0.1 |
-| Several source files | ? (third party says —) | ✓ new, upload, rename, delete | ⏳ v0.0.0 |
-| Autocomplete | ? | ✓ with #include hints | ⏳ v0.0.0 |
+| Several source files | ? (third party says —) | ✓ new, upload, rename, delete | partly: kept and compiled, one shown in the editor; the rest ⏳ v0.0.1 |
+| Autocomplete | ? | ✓ with #include hints | ⏳ v0.0.1 |
 | Format code | ? | ✓ | ⏳ later |
-| Compile errors shown in the editor | ✓ | ✓ F8 jumps | ⏳ v0.0.0 |
+| Compile errors shown in the editor | ✓ | ✓ F8 jumps | ✓ listed by line, the usual ones explained |
 | Editor font size | ✓ 3 sizes | ? | ⏳ later |
-| Compiling | ? where it runs | ✓ cloud; queue, paid fast builds | ⏳ v0.0.0 local arduino-cli |
+| Compiling | ? where it runs | ✓ cloud; queue, paid fast builds | ✓ local arduino-cli, a separate program |
 | MicroPython | ? | ✓ Pico, ESP32 | ⏳ v0.0.4 |
 | CircuitPython | ? | ✓ Pico, Franzininho WiFi | ⏳ v0.0.4 |
 | ESP-IDF | ? | ✓ | ⏳ v0.0.5 |
@@ -448,11 +448,11 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Built-in Arduino libraries | ✓ picker of 14 | ✓ from the core | ⏳ v0.0.0 |
-| Arduino Library Manager | ? | ✓ | ⏳ v0.0.0 |
-| libraries.txt with versions | ? | ✓ | ⏳ v0.0.0 (read at import only) |
-| Custom library upload | partly: paste source into sketch | ✓ paid | ⏳ v0.0.0 |
-| Local libraries folder | ? | partly: undocumented | ⏳ v0.0.0 |
+| Built-in Arduino libraries | ✓ picker of 14 | ✓ from the core | partly: compiled if the AVR core has them; no list, none tried in the window; ⏳ v0.0.1 |
+| Arduino Library Manager | ? | ✓ | ⏳ v0.0.1 |
+| libraries.txt with versions | ? | ✓ | ⏳ v0.0.1 (read at import only) |
+| Custom library upload | partly: paste source into sketch | ✓ paid | ⏳ v0.0.1 |
+| Local libraries folder | ? | partly: undocumented | ⏳ v0.0.1 |
 | micro:bit Python modules | partly: built-in only | ? | ⏳ v0.0.4 |
 | CircuitPython libraries | ? | ✓ Adafruit bundle | ⏳ v0.0.4 |
 | MicroPython packages | ? | partly: mpremote, VS Code | ⏳ v0.0.4 |
@@ -469,30 +469,30 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | GDB from the web page | ? | ✓ Arduino, Pico | ⏳ v0.0.3 |
 | GDB from VS Code | ? | ✓ AVR, ESP32 | ⏳ v0.0.3 |
 | GDB server from the command line | ? | ✓ | ⏳ v0.0.3 |
-| Serial monitor, send and receive | ✓ | ✓ | ✓ command line |
-| Serial options: line ending, baud, timestamps, log | ? | ✓ line ending, auto baud on AVR | ⏳ v0.0.0 |
-| Terminal mode (ANSI colours) | ? | ✓ | ⏳ v0.0.0 |
+| Serial monitor, send and receive | ✓ | ✓ | ✓ window and command line |
+| Serial options: line ending, baud, timestamps, log | ? | ✓ line ending, auto baud on AVR | partly: line ending and times; the program's baud; log ⏳ v0.0.1 |
+| Terminal mode (ANSI colours) | ? | ✓ | ⏳ v0.0.1 |
 | WiFi packet capture (PCAP) | ? | ✓ | ⏳ v0.0.5 |
 | Chip console and API tracing | ? | ✓ | ⏳ v0.0.5 |
 | Profiler | ? | partly: undocumented | ⏳ later |
 | RFC2217 serial server | ? | ✓ VS Code | ⏳ later |
 | Heap monitoring (ESP-IDF) | ? | ✓ | ⏳ later |
-| Problem icons on the part | ✓ | ? | ⏳ v0.0.0 |
+| Problem icons on the part | ✓ | ? | ✓ |
 
 ## Import and export
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Export Arduino .ino | ✓ | ✓ in the project ZIP | ⏳ v0.0.0 |
-| Export the whole project | ? | ✓ ZIP | ⏳ v0.0.0 |
-| Import a project ZIP | ? | ? | ⏳ v0.0.0 |
-| Import sketch and other files | ? paste only | ✓ upload | ⏳ v0.0.0 |
-| diagram.json import and export | ? | ✓ | partly: import, library only |
-| wokwi.toml | ? | ✓ VS Code/CLI | ✓ import, library only |
-| Load ready .hex / .elf | ? | ✓ | ✓ command line |
+| Export Arduino .ino | ✓ | ✓ in the project ZIP | ✓ |
+| Export the whole project | ? | ✓ ZIP | ✓ ZIP for Wokwi, or the project folder |
+| Import a project ZIP | ? | ? | ✓ a ZIP downloaded from Wokwi |
+| Import sketch and other files | ? paste only | ✓ upload | ✓ `.ino`, `.hex`, `diagram.json`, `prova.json` |
+| diagram.json import and export | ? | ✓ | ✓ |
+| wokwi.toml | ? | ✓ VS Code/CLI | ✓ import |
+| Load ready .hex / .elf | ? | ✓ | ✓ window: `.hex`; command line: both |
 | Load .uf2 | ? | ✓ | ⏳ v0.0.4 |
 | Load .bin / flasher_args.json | ? | ✓ | ⏳ v0.0.5 |
-| Export compiled firmware (.hex for AVR) | ? | ✓ compiled firmware | ⏳ v0.0.0 |
+| Export compiled firmware (.hex for AVR) | ? | ✓ compiled firmware | ✓ |
 | Export UF2 | ? | ✓ | ⏳ v0.0.4 |
 | Export ELF and assembly listing | ? | ✓ | ⏳ v0.0.3 |
 | Export micro:bit .hex | ✓ | ? | ⏳ v0.0.4 |
@@ -554,8 +554,8 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 
 | Capability | Tinkercad | Wokwi | EON Prova |
 |---|---|---|---|
-| Edit and simulate without an account | partly: public viewer only | ✓ | ⏳ v0.0.0 |
-| Save, save a copy, rename | ✓ autosave | ✓ | ⏳ v0.0.0 |
+| Edit and simulate without an account | partly: public viewer only | ✓ | ✓ |
+| Save, save a copy, rename | ✓ autosave | ✓ | partly: save and save as; no autosave |
 | Accounts | ✓ needed to edit | ✓ optional; age 13+ | ⏳ later, self-hosted first (madde 30) |
 | Cloud saving and dashboard | ✓ | ✓ | ⏳ later, self-hosted first (madde 30) |
 | Privacy levels / unlisted projects | ✓ private, link, public | partly: unlisted is paid | ⏳ later, self-hosted first (madde 30) |
@@ -582,11 +582,11 @@ it must get one before the bar of madde 51a is met · ✗ will not be done, with
 | Free to use | ✓ | partly: EUR 0 plan, personal non-commercial | ⏳ v0.0.0 |
 | Paid feature plans | — | ✓ EUR 7, 12, 25 a month; classroom | — none |
 | Build, CI and project quotas | ? | ✓ CI 50–2000 min per 30 days | — none |
-| Private projects free of charge | ✓ | — | ⏳ v0.0.0 |
+| Private projects free of charge | ✓ | — | ✓ files on your own disk |
 | Commercial use free of charge | ? | — | ⏳ v0.0.0 |
-| No broad licence taken over your work | ? | — broad, sublicensable | ⏳ v0.0.0 |
-| No telemetry | ? | — terms allow it | ⏳ v0.0.0 |
-| Works offline | ? | partly: VS Code, Pro only | ⏳ v0.0.0 |
+| No broad licence taken over your work | ? | — broad, sublicensable | ✓ none taken |
+| No telemetry | ? | — terms allow it | ✓ none in it |
+| Works offline | ? | partly: VS Code, Pro only | ✓ but for the first download of `arduino-cli` |
 | Runs in a web browser | ✓ WebGL | ✓ | ⏳ later |
 
 ## KiCad and EasyEDA: circuit and board design
@@ -685,8 +685,8 @@ add-ons for it, named in the Simulation table.
 
 | Capability | KiCad | EasyEDA | EON Prova |
 |---|---|---|---|
-| Runs compiled microcontroller firmware by itself | — only through a third-party add-on (PCBSim: ESP32; STM32 in progress) | — a third-party extension claims it, not verified | partly: Arduino Uno, command line |
-| Buttons and displays live during a run | ? | partly: entry-level real-time engine (SimulIDE) | ⏳ v0.0.0 |
+| Runs compiled microcontroller firmware by itself | — only through a third-party add-on (PCBSim: ESP32; STM32 in progress) | — a third-party extension claims it, not verified | partly: Arduino Uno |
+| Buttons and displays live during a run | ? | partly: entry-level real-time engine (SimulIDE) | partly: buttons and LEDs; displays ⏳ v0.0.1 |
 | SPICE circuit simulation with waveforms | ✓ ngspice | ✓ NGSpice | ⏳ v0.0.2 |
 | AC, noise, S-parameter and other analyses | ✓ | partly: AC and others; full list ? | ⏳ v0.0.12 |
 | Your own SPICE and IBIS models | ✓ both | partly: SPICE; IBIS — | ⏳ v0.0.12 |
@@ -695,7 +695,7 @@ add-ons for it, named in the Simulation table.
 
 | Capability | KiCad | EasyEDA | EON Prova |
 |---|---|---|---|
-| Documented, open project format | ✓ versioned text | ✓ public reference with JSON Schema | ⏳ v0.0.0 |
+| Documented, open project format | ✓ versioned text | ✓ public reference with JSON Schema | ✓ JSON Schema; public with the release |
 | Import KiCad projects | ✓ its own format | ✓ below version 10 | ⏳ v0.0.10 |
 | Import Eagle projects | ✓ 6 and later | ✓ 6 and later | ⏳ v0.0.10 |
 | Import a person's own EasyEDA project | ✓ Standard and Pro files | ✓ its own format | ⏳ v0.0.10 |
@@ -721,9 +721,9 @@ add-ons for it, named in the Simulation table.
 | Visual compare and merge of designs | — in 10; 11: added | ? | ⏳ v0.0.12 |
 | Version history | ✓ through Git | ✓ | ⏳ later, self-hosted first (madde 30) |
 | Teams and editing together | ? | partly: teams and permissions; not the same document at once | ⏳ later, self-hosted first (madde 30) |
-| Works offline without an account | ? | partly: fewer parts, no collaboration | ⏳ v0.0.0 |
+| Works offline without an account | ? | partly: fewer parts, no collaboration | ✓ |
 | Runs in a web browser | — no web version found | ✓ | ⏳ later |
-| Windows desktop program | ✓ | ✓ | ⏳ v0.0.0 |
+| Windows desktop program | ✓ | ✓ | ✓ not published yet |
 | Linux and macOS desktop programs | ✓ | ✓ | ⏳ later |
 | Turkish interface | partly: about 55–59 % in older figures | — none seen | ✓ in the first window |
 | Free, commercial use included | ✓ | ✓ free plan | ⏳ v0.0.0 |
@@ -742,7 +742,7 @@ What the plan promises on top of the bar of madde 51a.
 | An instrument never changes the circuit it watches: meters | ✓ engine readings have no effect |
 | An instrument never changes the circuit it watches: oscilloscope | ⏳ v0.0.2 |
 | Any number of different boards in one circuit | ⏳ v0.0.1 |
-| Works offline, with no account and no telemetry | ⏳ v0.0.0 |
+| Works offline, with no account and no telemetry | ✓ but for the first download of `arduino-cli` |
 | Currents and warnings with numbers on microcontroller pins | ✓ |
 | The engine as a library, a command line and WebAssembly | partly: WebAssembly checked by hand |
 | The machine the board controls (conveyor, robot, PLC line) | ⏳ later |
