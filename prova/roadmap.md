@@ -93,7 +93,15 @@ simplification made for now is written down as one.
 | 3. Window design | Mock-ups of the interface | the owner has approved them; no interface code is written before that |
 | 4. `v0.0.0` | The Uno, breadboard and wiring with wires that can be bent and pinned down, the basic parts, voltages and currents in circuits of resistors and LEDs, a panel that always shows who gives and who takes how much current and in what rhythm, the first warnings (a missing resistor, a short circuit), a code editor, compiling, the serial monitor, saving, Wokwi project and `.ino`/`.hex` import and export | the three tests below |
 
+**Owner's order of 27 December 2026: the first alpha comes only when everything Tinkercad Circuits has is there.**
+The list with its 114 components and 68 starter circuits, and what "done" means, is
+[tinkercad-list.md](tinkercad-list.md). Until then there are test builds for the owner, no release and no frozen
+file format. What the versions below name and the list needs (capacitors, transistors, motors, instruments, ATtiny,
+micro:bit) moves into `v0.0.0`; the rest of each row stays.
+
 `v0.0.0` is done when:
+
+- every row of [tinkercad-list.md](tinkercad-list.md) is ✓;
 
 - ten Uno example projects in Wokwi's format open and work as they should;
 - the same project gives exactly the same output in 100 runs;
@@ -104,6 +112,8 @@ licence): a public project on a website is not automatically free to copy into t
 repository.
 
 ### Alphas after `v0.0.0`
+
+_Written before the order above: whatever the Tinkercad list contains comes in `v0.0.0`, not here._
 
 The number says what a version is aimed at, not when it comes. A capability may move, and
 the table in [parity.md](parity.md) moves with it.
