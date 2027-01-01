@@ -95,8 +95,9 @@ simplification made for now is written down as one.
 
 **Owner's order of 27 December 2026: the first alpha comes only when everything Tinkercad Circuits has is there.**
 The list with its 114 components and 68 starter circuits, and what "done" means, is
-[tinkercad-list.md](tinkercad-list.md). Until then there are test builds for the owner, no release and no frozen
-file format. What the versions below name and the list needs (capacitors, transistors, motors, instruments, ATtiny,
+[tinkercad-list.md](tinkercad-list.md). Until then every audited test build is published on GitHub as a
+prerelease, tagged `v0.0.0-test.N`, not called an alpha, with its gaps named in the notes (owner's order of
+1 January 2027). From the first of them on, every later version opens the projects it wrote. What the versions below name and the list needs (capacitors, transistors, motors, instruments, ATtiny,
 micro:bit) moves into `v0.0.0`; the rest of each row stays.
 
 `v0.0.0` is done when:

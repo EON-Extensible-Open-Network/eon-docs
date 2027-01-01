@@ -1,6 +1,7 @@
 # Everything Tinkercad Circuits has: the gate for the first alpha
 
-Owner's order of 27 December 2026: **no alpha before every row here is done.** The list is the
+Owner's order of 27 December 2026: **no alpha before every row here is done.** Test
+builds are published before that as prereleases `v0.0.0-test.N` (1 January 2027). The list is the
 owner's: 114 components and 68 starter circuits. The names are those of Tinkercad's Turkish interface.
 
 ## When a component is done
