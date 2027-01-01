@@ -2,6 +2,187 @@
 
 ## [Unreleased]
 
+### Plan v0.20 — 26 December 2026
+
+- **madde 51o: EON Prova designs boards before it simulates machines.** After parity with
+  Tinkercad Circuits and Wokwi come the schematic, the circuit board and the files for a
+  manufacturer, as KiCad and EasyEDA offer them (`prova/roadmap.md`, `v0.0.7` to `v0.0.12`).
+  It costs: the machine simulation starts six versions later.
+
+### Plan v0.19 — 25 December 2026
+
+One new item, madde 51. This branch is stacked on v0.18.
+
+- **madde 51: EON Prova.** An electronics simulator, first to stand in for Tinkercad
+  Circuits and Wokwi, later for the machine the board controls. One Rust engine for the
+  window, the command line and a server, also as WebAssembly; the AVR core ported from
+  Wokwi's MIT `avr8js` with its tests; an analog solver of our own, checked against ngspice.
+  - **An exception to madde 33, stated openly:** AGPL without the module exception, and no
+    outside contributions until a contributor agreement exists, because paid licences for
+    closed use come last. Madde 33 stays as it is for every other product.
+  - **An exception to "no Node, no bundler"**, for `eon-prova-app` only.
+  - **No hosted service** before madde 30's gate; custom chips wait for a sandbox design
+    (madde 4).
+  - **Cost:** EON Stream `v1` and the other products stand still while this is built; a very
+    large scope; an emulator and a solver to maintain; an npm supply chain; one-person
+    development. Roadmap, parity table and status: `prova/`.
+
+### Plan v0.18 — 1 December 2026
+
+No new item; madde 2 gains **EON Stream Light**. This branch is stacked on v0.17.
+
+- **A third EON Stream program for the weakest Raspberry Pi** (Pi 1 / Zero: ARMv6, one
+  core, 512 MB, H.264 only in hardware), at the owner's request. The window and the
+  command line are untouched. Same core and engine; the interface is a terminal one, mpv
+  plays with hardware decoding and draws to the console when there is no desktop; sources
+  the device cannot decode sink but stay visible; a light torrent profile.
+- **The budget is measured:** ≤ 32 MB in menus, ≤ 64 MB streaming, mpv excluded. CI runs
+  the ARMv6 build's self-test under QEMU on the Pi Zero's processor.
+- **Cost:** a third copy of the flow from search to playback; three more builds per
+  release; fewer features than the window; emulation proves instructions and memory,
+  not speed. Design: `stream/light.md`.
+
+### Plan v0.17 — 26 November 2026
+
+One new item, madde 50. This branch is stacked on v0.16 (madde 49, EON Zip).
+
+- **madde 50: EON Browser.** A web browser on **Servo**, the Rust engine: not Chromium,
+  not Windows' WebView2 (whose required diagnostic data the app cannot turn off), at the
+  owner's condition. Windows, Linux and macOS from the first release.
+  - **The contract comes before the engine:** no telemetry; no request at all until the
+    person opens a page, tested in CI; no AI, sponsored tiles or affiliate rewriting.
+  - **Firefox's Strict, not its Standard, by default:** built-in blocking with Brave's
+    `adblock` engine and lists shipped with the release; tracking parameters stripped in
+    normal windows; HTTPS-only; Global Privacy Control.
+  - **The core is engine-independent and never touches the network**; the app fetches.
+  - Other browsers' extensions in stages, on EON's own core (madde 50h, amended 27 Nov
+    at the owner's request; `browser/extensions.md`). Downloads to EON Download
+    Manager, sync through EON Account (madde 45, 46).
+  - **v0.0.3 (28 Nov, the owner's request):** the window made with the design system —
+    vertical tabs, docked Shield / Route / Limiters / Monitor panels, a command bar
+    (`Ctrl+K`); sleeping tabs; Opera GX's memory and network limiters and monitor; Tor's
+    own proxy and SOCKS5 servers on the route (`browser/design.md`, `parity.md`).
+  - **v0.0.5 (28 Nov, the owner's request):** familiar first — tabs on top with site
+    icons, the `⋮` menu, a first-run welcome; YouTube opens (HTTP/2 header limit).
+  - **Tor in the browser** through Arti: a circuit per site, renewed, "New identity";
+    a proxy server the person brings uses the same route (madde 50k).
+  - **Parity with Tor Browser, Opera, Firefox, Chrome and Edge** is tracked row by row
+    in `browser/parity.md` (madde 50l).
+  - Research, analysis and the roadmap are in `browser/`.
+- **What it costs, stated in the item:**
+  - a seventh product family before EON Stream v1;
+  - sites will break, and there is no DRM;
+  - no sandbox or site isolation on Windows yet;
+  - Servo's API breaks monthly, and Servo accepts no AI-written contributions;
+  - about 100 MB on disk, so "light" is measured as memory, start time and idle traffic;
+  - extensions are years of work to full compatibility, and an approved extension can
+    read what it was allowed to; Tor adds a network stack and is not Tor Browser.
+
+### Plan v0.13 — 21 November 2026
+
+One new item, madde 47. This branch is stacked on v0.12 (pull request #6).
+
+- **madde 47: EON DNS.** Encrypted DNS to any resolver the person chooses (DoH, DoT or
+  DoQ), with several raced and DNSSEC checked on the device. Filtering also runs on the
+  device, from open lists plus the person's own rules, and every block shows its reason.
+  The log is kept in memory, off by default.
+  - **Two modes:** EON's own local resolver, or Windows 11's built-in encrypted DNS.
+  - **Never leaves the computer without DNS:** turning off, quitting and the first start
+    after a crash all restore the earlier settings.
+  - **The tunnel comes second:** it goes to an endpoint the person brings, with a kill
+    switch. EON runs no endpoint, and does not use Cloudflare's WARP endpoints.
+  - Research, analysis and plan are in `dns/`.
+- **What it costs, stated in the item:**
+  - a fourth product family before EON Stream v1;
+  - administrator rights to change the system's DNS;
+  - a young DNS library;
+  - third-party lists with false positives;
+  - a driver for the tunnel.
+
+### Plan v0.12 — 21 November 2026
+
+No new item. This branch is stacked on v0.11 (pull request #5).
+
+- **madde 44b, rewritten in neutral terms.**
+  - EON Download Manager can download the video or sound a page plays, through general
+    open-source helper programs (an extractor and FFmpeg).
+  - The helpers are fetched when first needed and checked against the SHA-256 their own
+    release publishes. They are never bundled.
+  - DRM-protected streams are refused, and DRM is never circumvented.
+  - No platform is named in any material.
+  - The owner takes the legal side, and the question goes on madde 13's list.
+- **What it costs, stated in the item:**
+  - a runtime supply-chain dependency (a checksum from the same release does not protect
+    against a compromised release);
+  - an extractor that breaks as sites change (refreshed weekly);
+  - a terms-of-service risk that silence reduces but does not remove.
+
+### Plan v0.11 — 20 November 2026
+
+One new item, madde 46. This branch is stacked on v0.10 (pull request #4).
+
+- **madde 46: EON Account.** One account for every EON product.
+  - A username and a password are enough; e-mail and phone are optional.
+  - Sign-in uses OPAQUE, so the password never reaches the server.
+  - A signed-in person's watch progress and scores travel in a vault encrypted on the
+    device. The server cannot read it, so madde 31's ban on collecting watch history holds.
+  - Other services get a signed assertion with a different pseudonym for each service.
+  - The server publishes what it keeps, and every account can export and delete itself.
+  - First start asks the person to sign in, and "continue as a guest" is always a full
+    answer.
+  - The project runs no server until madde 30's L1 gate. Research, analysis and plan are in
+    `account/`.
+- **What it costs, stated in the item:**
+  - Data in the vault cannot be recovered without the password or the recovery key.
+  - The OPAQUE library's audit predates the version we use.
+  - Password stretching runs on the device.
+  - There are three more repositories, and EON Stream's `v1` work still waits.
+- Records added to madde 7 and 31, the vision and the open items.
+
+### Plan v0.10 — 20 November 2026
+
+One new item, madde 45. This branch also carries v0.8 (madde 43, pull request #2) and v0.9 (madde 44, pull request #3).
+
+- **madde 45: every service is its own product.** Files, audio and streaming are no longer modules of one application: each has its own repositories, its own core and its own application. EON Stream is video (and stays EON Edu's core); files are EON Download Manager; audio becomes a separate product, deferred, its name and scope to be researched. A product may use another product's core only where that is more efficient than duplicating it, and no core grows for another product's needs.
+- **What it costs, stated in the item:** some infrastructure is written per product, more repositories to maintain, and the shared-engine benefit of madde 28 stays between Stream and Edu.
+- Records added where the old plan said otherwise: the vision, the priority order, madde 3, 15a, 41, phase 2, rejected alternatives, open items.
+
+### Plan v0.9 — 20 November 2026
+
+One new item, madde 44 (43 is EON Office, v0.8, pull request #2).
+
+- **madde 44: EON Download Manager.** A download manager that does what people value in
+  Internet Download Manager, free for individuals, open source, on Windows, Linux and
+  macOS. No subscription or licence code in the application, ever; organisations may later
+  buy lifetime licences through a separate marketplace repository. No site-specific video
+  extraction and nothing DRM-protected. Research, analysis and plan in
+  `download-manager/`.
+- **What it costs, stated in the item:** a third product family before EON Stream v1,
+  which madde 42c warns against; Stream's installer and signing keys wait meanwhile.
+
+### Plan v0.8 — 19 November 2026
+
+One new item number: **madde 43**.
+
+- **madde 43, EON Office: a third product family, started before EON Stream `v1`.** The
+  owner's decision. The first work is the shared foundation — `eon-office-spec`,
+  `eon-office-core`, `eon-office-sdk` — and the roadmap; applications follow in the
+  roadmap's order. EON Office has its own core and does not depend on EON Stream's.
+- **It is written against madde 42c's reasoning, on purpose.** 42c covers the kernel and
+  the distribution, not Office, but its reason — a one-person team starting a second
+  product is the most common reason the first is never finished — applies word for word.
+  The item does not argue it away; it states the cost.
+- **What it costs, stated in the item.** EON Stream `v1` (installer, signing, the keyboard
+  and screen-reader half of madde 35) shares the same hours, and a `v0.X` release wins any
+  clash. The maintenance surface grows; "no empty repositories" limits it. Every hosted
+  Office service is behind madde 30's Faz L1 gate, so local and self-hosted come first and
+  there is no EON cloud until then. Microsoft parity is a direction, not a commitment.
+- **The vision line changes** from "one roof, one core, two products" to name Office's own
+  core; the old line is recorded beside the new one.
+- **`office/`** holds the EON Office roadmap (products, merges and splits, waves with
+  measurable gates, acceptance criteria), the Microsoft audit with a coverage and parity
+  matrix whose every claim is labelled verified or not, and the project status.
+
 ### Plan v0.7 — 17 November 2026
 
 No new item numbers. v0.7 changes the player-strategy half of madde 2.
